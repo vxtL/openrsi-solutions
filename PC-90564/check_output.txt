@@ -1,0 +1,56 @@
+PC-90564   Local verifier checks   2026-12-29
+3.12.14
+
+$ python3 -I -B test_verifier.py
+test_invariants_fail_closed (__main__.ArithmeticControls.test_invariants_fail_closed) ... ok
+test_large_decimal_output (__main__.ArithmeticControls.test_large_decimal_output) ... ok
+test_sign_near_cancellation (__main__.ArithmeticControls.test_sign_near_cancellation) ... ok
+test_strict_branch_synthetic_totals_only (__main__.ArithmeticControls.test_strict_branch_synthetic_totals_only) ... ok
+test_basis_includes_identity (__main__.ExactScores.test_basis_includes_identity) ... ok
+test_dense_complex (__main__.ExactScores.test_dense_complex) ... ok
+test_deterministic_random_vectors (__main__.ExactScores.test_deterministic_random_vectors) ... ok
+test_exact_cubic_and_identity_term (__main__.ExactScores.test_exact_cubic_and_identity_term) ... ok
+test_near_equality_is_above (__main__.ExactScores.test_near_equality_is_above) ... ok
+test_nonrational_real_subfield (__main__.ExactScores.test_nonrational_real_subfield) ... ok
+test_nonrational_scale_preserves_equality (__main__.ExactScores.test_nonrational_scale_preserves_equality) ... ok
+test_shift_conjugation_and_scale (__main__.ExactScores.test_shift_conjugation_and_scale) ... ok
+test_two_coordinates_no_carry (__main__.ExactScores.test_two_coordinates_no_carry) ... ok
+test_cli (__main__.Rejections.test_cli) ... ok
+test_forged_claims_and_unknown_keys (__main__.Rejections.test_forged_claims_and_unknown_keys) ... ok
+test_invalid_shape_or_type (__main__.Rejections.test_invalid_shape_or_type) ... ok
+test_json_traps (__main__.Rejections.test_json_traps) ... ok
+test_limits (__main__.Rejections.test_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.095s
+
+OK
+Exit 0
+
+$ python3 -I -B check.py examples/basis.json
+{"D": ["1", "0"], "D4": ["1", "0"], "T": ["1", "0"], "counterexample": false, "gap_numerator": ["576", "0"], "problem": "PC-90564", "purity": ["1", "0", "1"], "ring": "gaussian", "verdict": "ABOVE"}
+Exit 1
+
+$ python3 -I -B check.py examples/complex.json
+{"D": ["137", "0"], "D4": ["352275361", "0"], "T": ["42905709", "0"], "counterexample": false, "gap_numerator": ["9554575436", "0"], "problem": "PC-90564", "purity": ["42905709", "0", "352275361"], "ring": "gaussian", "verdict": "ABOVE"}
+Exit 1
+
+$ python3 -I -B check.py examples/irrational.json
+{"D": ["26", "1"], "D4": ["460930", "66453"], "T": ["38650", "5313"], "counterexample": false, "gap_numerator": ["1570680", "64428"], "problem": "PC-90564", "purity": ["14893471261", "-119487360", "177410282401"], "ring": "cyclotomic5", "verdict": "ABOVE"}
+Exit 1
+
+$ python3 -I -B check.py examples/trace_cubic.json
+{"D": ["25", "0"], "D4": ["390625", "0"], "T": ["30625", "0"], "counterexample": false, "gap_numerator": ["0", "0"], "problem": "PC-90564", "purity": ["49", "0", "625"], "ring": "cyclotomic5", "verdict": "EQUALITY"}
+Exit 1
+
+$ python3 -I -B check.py examples/invalid_forged.json
+{"problem": "PC-90564", "reason": "Expected exactly schema, ring, amplitudes.", "verdict": "INVALID"}
+Exit 2
+
+$ python3 -I -B check.py examples/invalid_zero.json
+{"problem": "PC-90564", "reason": "The zero vector cannot be normalized.", "verdict": "INVALID"}
+Exit 2
+
+$ python3 -I -B check.py examples/unsupported.json
+{"problem": "PC-90564", "reason": "Integer exceeds the decimal digit limit.", "verdict": "OUT_OF_SCOPE"}
+Exit 3
