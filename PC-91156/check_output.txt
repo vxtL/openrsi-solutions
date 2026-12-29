@@ -1,0 +1,25 @@
+test_balanced_omission (test_verify.Controls) ... ok
+test_budget (test_verify.Controls) ... ok
+test_center_and_coincidence (test_verify.Controls) ... ok
+test_cli_verdict (test_verify.Controls) ... ok
+test_degenerate_root (test_verify.Controls) ... ok
+test_duplicate_and_touching_boxes (test_verify.Controls) ... ok
+test_family_certificates (test_verify.Controls) ... ok
+test_nonpositive_mass (test_verify.Controls) ... ok
+test_outward_arithmetic_against_fractions (test_verify.Controls) ... ok
+test_saddles_alone (test_verify.Controls) ... ok
+test_size_cap (test_verify.Controls) ... ok
+test_sparse (test_verify.Controls) ... ok
+test_spurious_root (test_verify.Controls) ... ok
+test_strict_json (test_verify.Controls) ... ok
+test_threshold_only (test_verify.Controls) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.507s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.507s
+
+OK

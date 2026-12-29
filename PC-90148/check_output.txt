@@ -1,0 +1,21 @@
+test_algebraic_perturbation (test_verify.Benchmark) ... ok
+test_bad_schema (test_verify.Benchmark) ... ok
+test_cli (test_verify.Benchmark) ... ok
+test_cubic_complete (test_verify.Benchmark) ... ok
+test_equal_target_purity_distinct_determinants (test_verify.Benchmark) ... ok
+test_exact_root_choice (test_verify.Benchmark) ... ok
+test_independent_oracle (test_verify.Benchmark) ... ok
+test_reducible_with_rescaling (test_verify.Benchmark) ... ok
+test_uncoupled_complete (test_verify.Benchmark) ... ok
+test_well_formed_bad (test_verify.Benchmark) ... ok
+test_zero_in_projection (test_verify.Benchmark) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.163s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.652s
+
+OK
