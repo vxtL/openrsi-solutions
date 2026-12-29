@@ -1,0 +1,2 @@
+PASS at most two components: F > 0.47529
+PASS unit disk H=4pi, total angle=8pi, N=8, I=2pi^2, F=1, tangent checks

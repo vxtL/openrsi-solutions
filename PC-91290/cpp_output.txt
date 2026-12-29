@@ -1,0 +1,3 @@
+p0=505000000 power=137 length=585 chord=258841 compression=0
+p0=500000000 power=130 length=759 chord=374248 compression=6421563
+PASS complete cover for G=344000000

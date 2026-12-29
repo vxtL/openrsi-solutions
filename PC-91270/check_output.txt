@@ -1,0 +1,2 @@
+PASS 81 Pauli traces, 9 matrix units, all relevant tensor weights and equality types
+PASS minimum 2748/53, pair sum threshold 261/53, delta^2 threshold 87/1855
