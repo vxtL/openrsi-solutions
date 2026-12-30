@@ -1,0 +1,69 @@
+\section{The minimum number of gates}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A solution of \eqref{eq:design} gives \eqref{eq:mom} and
+\eqref{eq:kernel} over a finite extension of $\mathbb Q_{23}$.
+Proposition~\ref{den:integral} and Section~\ref{sec:reduction} put
+its sample lattice in the form \eqref{red:diagonal}.
+Lemma~\ref{lem:lowerbound} gives $g\ge2d$.
+Sections~\ref{sec:edges}--\ref{sec:upper} leave only $f=2d<g$.
+Section~\ref{sec:algebra} excludes $g<3d$ in this range.
+Otherwise Proposition~\ref{prop:monogenic} forces the sixth-order
+equations of Section~\ref{sec:curves}, which have no solution even
+over the algebraic closure of the residue field. This contradiction
+is independent of the ramification index and of the residue degree.
+\end{proof}
+
+\goodbreak
+\begin{proof}[Proof of Corollary~\ref{cor:size}]
+We detail the dependence on earlier work. For general $N$ the argument
+of Section~\ref{sec:kernel} gives a symmetric projection $P/N$ of
+rank 20, so $N\ge20$. Here $P_{ij}=K(x_i\cdot x_j)$ as before.
+Following Yu \cite[Sections~2--3]{yu}, if $N=20$ then every
+off-diagonal squared inner product is 0 or $3/8$. Their sum in
+one row is $20/4-1=4$, which would require $32/3$ nonzero entries.
+
+For $N=21$, $NI-P$ has rank one and diagonal one. Choosing signs
+of the sample representatives makes this matrix all ones.
+Thus every off-diagonal entry of the Gram matrix is a root of
+$32x^3-12x+1$. This polynomial is irreducible over $\mathbb Q$
+by the rational root test applied to $4y^3-6y+1$ with $y=2x$.
+Its three roots have sum of squares $3/4$. Averaging the row sum of
+squares over the Galois group therefore gives $20(3/4)/3=5$.
+But the row sum off the diagonal is the rational number $21/4-1=17/4$.
+
+For $N=22$ we invoke Yu's computer-assisted Theorem~3 \cite{yu}.
+It excludes equal-weight integration of homogeneous sextics on $S^3$,
+allowing repetitions. This is the only size for which we rely on an
+external exclusion. We describe the scope of the certificate.
+The matrix $(22I-P)/2$ is the Gram matrix of planar unit vectors,
+so an overlap $t$ and the corresponding planar angle $\theta$
+satisfy $K(t)=-2\cos\theta$. At a pair of greatest absolute overlap,
+the off-diagonal moments in either row give
+\[
+ t^2\ge\frac{22\cdot5/64-1}{22/8-1}=\frac{23}{56}.
+\]
+After choosing signs so that $t>0$, Yu covers the admissible angles
+by 34 intervals \cite[Sections~5--7]{yu}. On each interval a first
+sum rule forces a third point at which a polynomial of the overlaps
+is negative. The certificate confines such points to a specified
+list of boxes. Seven intervals have empty lists and are excluded at
+once. In each of the 750 boxes for the remaining intervals, a second
+sum rule forces a fourth point at which another polynomial is negative,
+whereas the certificate gives strict positivity at every admissible
+fourth point. The interval bounds and certificate data belong to
+\cite{yu}. The proof of Theorem~\ref{thm:main} is independent of them.
+
+It remains to exhibit 24 gates. Take one unit representative per
+antipodal pair from the coordinate axes, all vectors supported on
+two coordinates with entries $\pm1/\sqrt2$, and all vectors with four
+entries $\pm1/2$. There are $4+12+8=24$ rays. Sign symmetry cancels
+every sextic with an odd exponent. By permutation symmetry the only
+other monomials have exponent patterns $(6),(4,2),(2,2,2)$.
+Their respective sums are
+\[
+ 1+6/8+8/64=15/8,\qquad 2/8+8/64=3/8,\qquad 8/64=1/8 .
+\]
+Dividing by 24 gives exactly the spherical moments. The equivalence
+in Section~\ref{sec:intro} completes the proof.
+\end{proof}

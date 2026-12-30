@@ -1,0 +1,90 @@
+% Physics Commons PC-91339. Compile twice with XeLaTeX or use Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=440pt,textheight=679pt,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{24,65,80}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The 23-gate obstruction for exact single-qubit unitary 3-designs},
+ pdfauthor={Xiaotian Li},pdfsubject={Preprint, version 3. Equal-weight integration on the three-sphere.}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{1}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape The 23-gate obstruction}
+\fancyhead[R]{\small X.~Li}
+\fancyfoot[L]{\footnotesize\color{ink} Preprint v3 \enspace $\cdot$ \enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\numberwithin{equation}{section}
+\begin{document}
+\begin{center}
+{\footnotesize\sffamily\color{ink} PREPRINT V3 \quad / \quad 30 DECEMBER 2026}\\[14pt]
+{\LARGE\bfseries The 23-gate obstruction for exact\\[4pt]
+ single-qubit unitary 3-designs\par}
+\vspace{13pt}
+{\large Xiaotian Li\par}
+\vspace{3pt}
+{\small Peking University\par}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof that no 23 equally weighted points
+on $S^3$ integrate all homogeneous sextics exactly. Equivalently, an
+exact single-qubit unitary 3-design cannot have 23 equiprobable gates.
+The cubic reproducing kernel gives a complementary projection of rank
+three. We transfer the rank constraint and the moment equations to a
+finite extension of $\mathbb Q_{23}$ and prove that the Gram matrix
+is integral with reduction of rank one. Its elementary divisors determine
+the scales at which to test the kernel. In the remaining cases a finite
+local algebra of dimension at least seven retains information lost
+under reduction. Its multiplication laws and the rank constraint give
+incompatible identities through degree six. The argument allows arbitrary
+ramification and uses exact arithmetic. Yu's earlier lower bound of 23
+uses an interval certificate to exclude size 22. Together with that
+bound and an explicit 24-gate construction, our result shows that
+the minimum size is 24.
+\end{abstract}
+\medskip
+\noindent\textbf{Keywords.} Unitary designs, spherical cubature, projective designs,
+discrete valuations, finite local algebras.
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\vfill
+\noindent{\footnotesize
+Physics Commons problem \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-091339/}{PC-91339}. The computational supplement and
+the scope of AI assistance are described in Appendix~\ref{sec:replay}.}
+\thispagestyle{plain}
+\clearpage
+\input{sections/opening}
+\input{sections/denominators}
+\input{sections/reduction}
+\input{sections/scales}
+\input{sections/edges}
+\input{sections/middle}
+\input{sections/upper}
+\input{sections/algebra}
+\input{sections/curves}
+\input{sections/conclusion}
+\clearpage
+\appendix
+\input{sections/computation}
+\input{sections/references}
+\end{document}

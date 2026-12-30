@@ -1,0 +1,265 @@
+\section{The range above twice the first exponent}\label{sec:upper}
+
+Suppose $2d<f\le3d$. Keep \eqref{eq:physical} and put
+$L=\pi^{f/2}$, $M=\pi^{g/2}$, so $W=(Ly,Mz)$.
+We distinguish $f+g$ above, at and below $5d$.
+Throughout this section $e\ge3g>6d$.
+
+\subsection{Balancing the transverse coordinates}\label{sub:balance}
+Use $[0],[1]/r,[2]/r^2$ in \eqref{eq:kernel}. Since $W=o(r^2)$
+the three successive pivots reduce to $20,84,A$, obtained from the
+line $(1,T,0,0)$. Their block has integral inverse. All residual
+pairings after these three pivots vanish.
+
+If $g\ge3d$, then $E_3W=O(r^3)$. Otherwise a divided row violating
+this bound would see just the first transverse coordinate, with
+self-pairing 84 and zero pairing with the three initial rows.
+If $g<3d$, the same argument first gives $E_3W=O(M)$. For this
+second case define $b_*=\min(v(r^3),v(LM/r^2))$. For $\mu,\nu\in E_3$,
+\begin{equation}\label{eq:balance}
+ v\big(\mu(W)\cdot\nu(W)\big)\ge2b_* .
+\end{equation}
+Indeed, except for transverse linear slots, all cubic feature readings
+on these rows are $O(r^3)$. The higher features pairing with a transverse
+linear slot are a transverse coordinate times a squared tangential
+norm, of order $O(Lr^2)$. Thus the direct error in the pairing is
+$O(r^6)+O(LMr^2)$. Its cross terms with the scaled initial rows are
+$O(r^3)+O(LM/r^2)$, since their transverse slots are $O(L/r^2)$.
+The Schur correction consequently has valuation at least $2b_*$.
+Both direct errors have this bound too, and the coefficient of the
+linear pairing is 84. This proves \eqref{eq:balance}.
+
+Take isotropic coordinates $U,V$ in the transverse plane with form
+$UV'+VU'$, by an integral change over an extension. Let $b$ be the
+smallest valuation of either coordinate on $E_3$. If $b<b_*$,
+suppose $U$ attains it. Self-pairing of an attaining row, followed
+by pairing with every other row, gives $v(E_3V)\ge2b_*-b$.
+Multiply $U$ by a scalar of valuation $b_*-b$ and $V$ by its
+reciprocal. The resulting readings on $E_3$ have valuation at least
+$b_*$, while all pointwise coordinates have valuation at least
+$v(L)+b-b_*\ge v(LM)-b_*$. Return to orthonormal coordinates.
+If $b\ge b_*$ the original coordinates already suffice. Hence the
+following bounds can be attained without changing any inner product.
+\begin{align}
+ &W=o(r^2),\quad E_3W=O(r^3)
+       &&(f+g>5d),\label{eq:large}\\
+ &W=O(r^2),\quad E_3W=O(r^2s),\quad s=LM/r^4
+       &&(f+g\le5d).\label{eq:balanced}
+\end{align}
+The first line includes $g\ge3d$.
+
+\subsection{The strict upper range}
+Assume \eqref{eq:large}. Put $p=\overline{[3]W/r^3}$.
+For $\mu,\nu\in E_3$, apply the coefficient rule and take the
+Schur complement of the first three rows. The resulting relation is
+\[
+ 84\,\overline{\mu(W)/r^3}\cdot\overline{\nu(W)/r^3}
+       +C_0\,\overline{\mu(t^3)}\,\overline{\nu(t^3)}=0.
+\]
+The coefficient $C_0$ comes from removing the linear pivot from
+$32(1+TS)^3-12(1+T^2)(1+S^2)(1+TS)$. Thus $p^2=-1$ in $k$,
+where squares of vectors denote their bilinear norms. If a row in
+$E_4$ violates $O(r^4)$, dividing by its least transverse reading
+leaves a nonzero vector orthogonal to $p$ and isotropic, impossible
+in this plane. Here $rtW$ has its lower polynomial terms killed,
+and all products of two transverse coordinates are $o(r^4)$.
+
+Set $q=\overline{[4]W/r^4}$. The fourth row now has the nonlinear
+reading $p$ in $rtW$. Pairing with the third row and with itself gives
+\[
+ p\cdot q=0,\qquad 84q^2+192p^2=0.
+\]
+Thus $q^2=-1$ in $k$. A violating row in $E_5$ must be orthogonal
+to both basis vectors $p,q$, so $E_5W=O(r^5)$. For this step the
+terms in $W^2$ coming solely from the polynomial through degree two
+have degree at most four and disappear. All remaining terms have
+order at least $r^5$.
+
+We can therefore read coefficients through degree five on
+$(1,T,pT^3+qT^4+wT^5)$. The fourth and fifth rows give
+$84q\cdot w+192p\cdot q=0$, so $w=up$. After the same three pivots,
+the $(3,5)$ and $(5,5)$ entries respectively require
+\[
+                  8u-11=0,\qquad 8u^2+u=0 .
+\]
+The first gives $u=10$ and the second then has left side 5.
+This excludes $f+g>5d$.
+
+\subsection{Independence after balancing}
+We now have $2d<f\le g<3d$. We need one fact about the coordinates
+\emph{before} balancing. Their reduced span $\Span(\bar t,\bar y,\bar z)$
+is exactly the span of $\bar t,\bar t^2,\bar t^3$.
+To prove it put $h=\pi^d$, $a=\pi^{f-2d}$, $\ell=\pi^{g-2d}$,
+$X=t^2$ and $U=X+(h/7)t^4$. Direct expansion gives
+\[
+ F/h^2=(84/h)tt'+A UU'+84a yy'+84\ell zz'
+                  +hC_0t^3t'^3+o(h).
+\]
+Take rows dual to $t,U$ and eliminate those columns from the other
+rows. Let $W_0$ and $W_1$ be the initial and remaining readings of
+$(y,z,t^3)$, and let $D_0=\diag(84/h,A)$,
+$D_1=\diag(84a,84\ell,hC_0)$. Block elimination gives
+\[
+ W_1(D_1^{-1}+W_0^tD_0^{-1}W_0)^{-1}W_1^t=o(h).
+\]
+The initial block has integral inverse, so its perturbation contributes
+only $o(h)$. Expanding the middle inverse, its diagonal entries are
+$(D_1)_{ii}(1+o(1))$ and its off-diagonal entries are
+$O((D_1)_{ii}(D_1)_{jj})$. Successive completion of squares thus
+diagonalizes it by a change reducing to the identity. Each diagonal
+has valuation at most $v(h)$. If two columns of $W_1$ were independent
+on reduction, their dual rows would give a nonsingular diagonal
+two-by-two block even after the $o(h)$ error. The third rank-one
+term cannot cancel it. The $t^3$ column survives, hence both other
+columns are its multiples modulo the first two. Independence of
+$1,t,y,z$ gives the assertion. The mixed moments with at least one
+anchor factor now give zero sums through power 15 of $\bar t$,
+by expressing $0,\ldots,15$ as sums of five degrees in $\{0,1,2,3\}$.
+The counting argument of Lemma~\ref{lem:lowerbound} gives at least
+17 distinct residues.
+
+Use the balanced coordinates \eqref{eq:balanced}, and set
+\[
+ p=\overline{[2]W/r^2},\qquad q=\overline{[3]W/(r^2s)},\qquad b=p\cdot q .
+\]
+We have $p^2=0$, by invariance of the norm and the original $W=o(r^2)$.
+The two vectors are independent. Indeed the determinant before reduction
+equals, up to sign, the determinant of the readings of $y,z$ by $[2],[3]$,
+since $r^4s=LM$. The preceding span calculation shows this is a unit.
+In particular $b\ne0$.
+
+\subsection{The equality case}
+If $f+g=5d$, then $s=r$. Since $p^2=0$, the first three pivots
+are still $20,84,A$. In their Schur complement, the pairing on
+transverse linear slots becomes
+\[
+ D_*(u,v)=84u\cdot v-\frac{84^2}{A}(p\cdot u)(p\cdot v).
+\]
+It is nonsingular, and the third row gives $D_*(q,q)=-C_0\ne0$.
+Its residual pairing with a pure linear slot $u$ is $D_*(q,u)$.
+These identities follow by inserting $(1,T,pT^2+qT^3)$ in the kernel.
+Inductively for $i=4,5,6$, a row violating $E_iW=O(r^i)$ would
+give a nonzero $u$ with $D_*(q,u)=D_*(u,u)=0$, by the coefficient
+rule. Thus we may take all coefficients through six.
+
+Use a hyperbolic basis with $p=(1,0)$ and write the transverse
+coefficients as $p_i=(X_i/b,bY_i)$ with
+\[
+ X_2=b,\quad Y_2=0,\quad
+ (Y_3,Y_4,Y_5,Y_6)=(1,u,w,v).
+\]
+Write $D_{ij}$ for the coefficients of the kernel after removing
+rows and columns $0,1,2$ by Schur complementation. In order,
+$D_{3j}=0$ determines $X_j$ for $3\le j\le6$ with pivots
+$168,84,84,84$. We obtain
+\[
+ D_{44}=15u^2+7bu+15+3b^2,\qquad
+ D_{45}=15(u+b)w+15bu^2+(11+3b^2)u+17b .
+\]
+Two necessary univariate equations in $b$ are
+\begin{align*}
+ R&=\Res_u(D_{44},\Res_w(D_{45},D_{55}))=0,\\
+ S&=\Res_u(D_{44},\Res_w(D_{45},\Res_v(D_{46},D_{56})))=0 .
+\end{align*}
+The coefficient lists in ascending degree are
+\[
+ (8,0,8,0,14,0,12,0,4),\qquad
+ (0,0,15,0,21,0,16,0,16,0,7,0,5).
+\]
+They are coprime. Appendix~\ref{sec:replay} gives the coefficient and
+determinant algorithms. In particular no division by $u+b$ occurs.
+
+\subsection{The strict lower range}\label{sub:small}
+Let $f+g<5d$. Take
+\[
+ T=st,\quad V=s^2 W/r^2,\quad h=r^2/s^2,\quad X=T^2,\quad N=V\cdot V.
+\]
+Both $s,h$ have positive valuation. The tangential coordinates are
+$(\sqrt h\,T,hV)$. We have $V=O(s^2)$ and $E_3V=O(s^3)$.
+Put $R_i=s^{-i}[i]$ and now use $p=R_2(V),q=R_3(V)$ also for the
+integral lifts of the preceding basis. Statements over $k$ use their
+reductions. By \eqref{ed:expansion}, with $b$ there equal to $TT'$
+and $P=V\cdot V'$, we have
+\begin{equation}\label{eq:lowkernel}
+\begin{aligned}
+ G=F/h^2&=(84/h)TT'+A XX'+84P+hJ+h^2W_4+o(h^2),\\
+ J&=C_0T^3T'^3+192TT'P-D(XN'+NX')+(A/7)(X^2X'+XX'^2).
+\end{aligned}
+\end{equation}
+Here $W_4$ denotes $W$ in \eqref{ed:expansion}. All rows used below
+have coefficients of order $O(s^{-5})$ and are integral on monomials
+in $T,V$. The original diagonal error suffices since
+$v(h^4s^{10})=f+g<e$. To see the integrality assertion inductively,
+if $E_jV=O(s^j)$ through $j=i-1$, the same product argument as in
+Section~\ref{sec:scales} applies to $s^{-i}\mu$, $\mu\in E_i$.
+Only $V$ can be unbounded. In that event multiply by a small scalar
+to make its reading integral and nonzero modulo $\mathfrak m$.
+All nonlinear readings then vanish on reduction. The geometric
+series for the denominators in \eqref{eq:F} have integral polynomial
+coefficients in each power of $h$, so the expansion holds on these rows.
+
+In the $R_1,R_2$ block of $G$, the inverse has first row $O(h)$
+and second diagonal reducing to $1/A$, since $R_1(V)=O(s)$ and
+$\bar p^2=0$. The Schur self-pairing of $R_3$ gives in $k$
+\begin{equation}\label{eq:normq}
+ q^2=(84/A)b^2 .
+\end{equation}
+For any row $\rho$ obeying the stated bounds and killing $1,T,X$,
+write $\rho(V)=u q+v p$. Then
+\begin{equation}\label{eq:vbound}
+ v=O(h),\qquad J(\rho-uR_3,\sigma-u_\sigma R_3)=O(h)
+\end{equation}
+for any two such rows, where $u_\sigma$ denotes the corresponding
+coefficient for $\sigma$. Indeed the Schur pairing of $\rho-uR_3$
+with $R_3$ is $v$ times a unit reducing to $84b$, up to $O(h)$.
+Once $v=O(h)$, the modified rows have transverse reading $O(h)$
+and cross block $O(h)$. Their direct constant term and Schur
+correction are $O(h^2)$, proving the second assertion.
+
+If a fourth-order row is nonintegral on $V$, rescale as above. It reads
+$T^3,TV$ as zero on reduction. Subtracting $uR_3$ in the second
+identity of \eqref{eq:vbound} gives $(C_0+192p^2)u^2=0$ in $k$.
+Since $p^2=0$, this contradicts the nonzero reading. Repeat at order
+five to obtain $E_4V=O(s^4)$ and $E_5V=O(s^5)$.
+Now $R_4(V)$ reduces to $\alpha q$, and
+\[
+ V=u_1T+pT^2+qT^3+R_4(V)T^4+O(s^5),\qquad u_1=O(s).
+\]
+In particular $R_4(TV),R_3(TV)$ reduce to $q,p$. Using $R_4$ twice
+in \eqref{eq:vbound} gives
+\begin{equation}\label{eq:alpha}
+ C_0\alpha^2+192(q^2-2\alpha b)=0 .
+\end{equation}
+Writing $x=\alpha/b$ yields $x^2+2x-9=0$. Its discriminant is nonzero,
+so $-C_0\alpha+192b\ne0$.
+
+Choose $\eta=R_5-\lambda R_4-\delta R_3$ so that the $q$ coordinates
+of $\eta(V),\eta(TV)$ in the lifted basis vanish exactly. The two
+columns of this system for $R_3,R_4$ reduce to $(1,0),(\alpha,1)$,
+and $R_5(TV)$ reduces to $\alpha q$. Hence $\bar\lambda=\alpha$.
+Now $\eta(V)=h l p$ for some integral $l$. Apply \eqref{eq:vbound}
+to the row $T\eta-\eta(T^3)R_2$, where $(T\eta)(a)=\eta(Ta)$.
+It annihilates $1,T,X$ and satisfies the same bounds. Its transverse
+reading has zero $q$ coordinate. Thus
+$\eta(TV)=\eta(T^3)p+O(h)$. Pair $\eta$ with the modified fourth row
+in \eqref{eq:vbound}. The coefficient of $\eta(T^3)$ reduces to
+$-C_0\alpha+192b$, so $\eta(T^3)=O(h)$, $\bar\delta=0$ and
+$J(\eta,\eta)=O(h^2)$.
+
+The reduced readings on $N,T^4,T^2V,V\otimes V$ are respectively
+\[
+ 2b,\qquad -\alpha,\qquad q-\alpha p,\qquad
+ p\otimes q+q\otimes p-\alpha p\otimes p .
+\]
+Here the tensor lists the four pointwise products of coordinates.
+Thus $J(\eta,R_2)$ reduces to $j=-2Db-A\alpha/7$. The cross block is
+$O(h)$ and its second entry divided by $h$ reduces to $j$, since
+$p^2$ reduces to zero. Also $\eta(V)^2=o(h^2)$. Dividing the Schur
+self-pairing by $h^2$ and using \eqref{ed:expansion} gives, in $k$,
+\begin{align*}
+ 0&=\overline{W_4(\eta,\eta)}-j^2/A\\
+  &=(192-4D-4D^2/A)b^2+(96-96/7)(q^2-2\alpha b).
+\end{align*}
+By \eqref{eq:normq}, division by $b^2$ gives $2+3x=0$,
+incompatible with \eqref{eq:alpha}. This completes the exclusion
+of $f>2d$.

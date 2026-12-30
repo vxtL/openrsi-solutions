@@ -1,0 +1,114 @@
+\section{The anchored kernel and coefficient functionals}\label{sec:scales}
+
+Keep the normalized columns $1,t,y,z$ from Section~\ref{sec:reduction}.
+A prime on a column indicates its value at the second argument of a
+kernel. Products on one side are pointwise products. Put
+\[
+ B=\pi^d tt'+\pi^f yy'+\pi^g zz',\qquad
+ T=\pi^d t^2+\pi^f y^2+\pi^g z^2 .
+\]
+The normalized representatives have inner product $1+B$ and squared
+norm $1+T$. The entry at the anchor in \eqref{eq:kernel} is $20-23$,
+a unit. Its row off the diagonal is $20-12T'$. Take the Schur complement,
+restore the zero row and column at the anchor, and divide the rows and
+columns by $1-T/7$ and $1-T'/7$. This gives a matrix of rank at most two,
+\begin{equation}\label{eq:F}
+ F=84B+\frac{96B^2-(96/5)TT'+32B^3-(96/7)BTT'}
+                  {(1-T/7)(1-T'/7)}+O(\pi^e).
+\end{equation}
+Indeed, to the stated precision the Schur correction before dividing
+is $(20-12T)(20-12T')/20$. The rank bound refers to the actual matrix,
+including the error. We will use the constants
+\[
+ a_0=84,\qquad A=384/5,\qquad D=96/5,\qquad C_0=32-96/7.
+\]
+In particular $D/A=1/4$ and $A-D^2/A=72$. Coefficients in all
+computations in the residue field are understood modulo 23.
+
+\begin{lemma}\label{lem:lowerbound}
+We have $g\ge2d$, hence $e\ge6d$. The column $\bar t$ assumes at
+least eight different values.
+\end{lemma}
+\begin{proof}
+Choose three samples giving an invertible reduction of the three
+tangential columns. On this block $84B$ has inverse $O(\pi^{-g})$.
+All other terms are $O(\pi^{2d})$, since $e\ge3g$. If $g<2d$ this
+block remains invertible, contrary to \eqref{eq:F}. The mixed sextics in
+the anchor and first tangential coordinate now have sums of valuation
+at least $e-3d>0$, using the inverse metric. The sixth power of the
+original anchor coefficient reduces to one for every sample. Hence
+$\sum_i\bar t_i^j=0$ for $0\le j\le6$.
+
+We record the counting argument for later use. If a nonconstant
+list of 23 residues has vanishing power sums from degree zero
+through $m$, it has at least $m+2$ distinct values. Indeed, if
+there were $n\le m+1$ values, the first $n$ equations would form
+an invertible Vandermonde system on their multiplicities. Each
+multiplicity lies between 1 and 22, so none is zero in $k$.
+Apply this with $m=6$, using the independence of $1,\bar t$.
+\end{proof}
+
+\subsection{Rows and changes of scale}
+All row functionals below are linear combinations of sample rows, and
+we apply the same operations to columns. Several such functionals can
+share indices. For an integral column $t$ with at least $m+1$ distinct
+residues, choose a Vandermonde minor on $m+1$ such residues.
+Its inverse gives integral rows $[i]$ extracting the coefficient
+of $t^i$ on $1,t,\ldots,t^m$. In every application the parameter
+vanishes at the anchor. Including that sample in the minor makes
+$[0]$ evaluation there.
+Let $E_i$ be the integral rows annihilating all powers below $i$.
+We write $E_i W=O(h)$ if $\mu(W)=O(h)$ for every $\mu\in E_i$.
+Equivalently $W$ is a polynomial of degree below $i$ in $t$ up to
+$O(h)$, as is seen by subtracting the corresponding interpolation rows
+from each coordinate functional. The constant can be taken zero for
+columns vanishing at the anchor.
+
+In particular, put $r^2=\pi^d$ and write the point in orthonormal
+coordinates over a finite extension as
+\begin{equation}\label{eq:physical}
+ (1,rt,W),\qquad W=(\pi^{f/2}y,\pi^{g/2}z).
+\end{equation}
+To use \eqref{eq:kernel} on divided rows, first apply them to the
+twenty homogeneous cubic monomials in these four coordinates. The
+kernel $\mathcal K$ is a fixed integral bilinear form on those monomials.
+A row divided by $r^i$ and a column divided by $r^j$ lose at most
+$(i+j)d/2$ in the diagonal error. If the monomial readings are integral
+and this loss is less than $e$, one can reduce the pairing and retain
+rank at most three.
+
+Here is the coefficient rule used repeatedly. Suppose all components
+of $W$ through degree $i-2$ in $t$ have coefficients of order $O(r^j)$
+at degree $j$, with zero constant and a remainder $O(r^{i-1})$.
+For $\mu\in E_i$, every nonlinear tangential monomial has reading
+$O(r^i)$. A remainder acquires an extra factor $O(r)$, while lower
+powers of $t$ are annihilated. If a component of $\mu(W)$ has smaller
+valuation, divide the row by a component of least valuation. Its
+only surviving readings are then linear in $W$. If $E_iW=O(r^i)$
+instead, the approximation extends through degree $i-1$. The leading
+readings of nonlinear monomials on $r^{-i}[i]$ are the ordinary
+coefficients of degree $i$ in the product of the leading series.
+Thus, with $p(T)=(1,T,\sum_{j\ge2}p_jT^j)$ when the linear transverse
+coefficient reduces to zero, the reduced pairings are
+\[
+ [T^iS^j]\,\mathcal K(p(T),p(S)).
+\]
+Only degrees reached by the preceding bounds may be used. No lifting
+of an entire formal curve is assumed.
+
+\newpage
+\subsection{Division into cases}
+The following ranges cover $0<d\le f\le g\le e/3$ with $g\ge2d$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range & Argument \\
+\midrule
+$f=d$, $f=g=2d$, or $f>3d$ & Boundary calculations, Section~\ref{sec:edges}\\
+$d<f<2d$ & Intermediate scales, Section~\ref{sec:middle}\\
+$2d<f\le3d$ & Three ranges of $f+g$, Section~\ref{sec:upper}\\
+$f=2d,\ 2d<g<3d$ & Two lifts, Section~\ref{sec:algebra}\\
+$f=2d,\ g\ge3d$ & Finite algebra and curves, Sections~\ref{sec:algebra}--\ref{sec:curves}\\
+\bottomrule
+\end{tabular}
+\end{center}

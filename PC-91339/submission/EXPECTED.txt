@@ -1,0 +1,95 @@
+
+=== construction ===
+24 rays, 84 exact moments. Each single deletion fails at least one test.
+
+=== denominators ===
+kernel composition via polarized moments: -12 t + 32 t^3
+mixed coefficients 14 block determinants mod 23 [4, 6, 4]
+affine line, omitted rows, and repeated transverse coordinate verified
+central polynomial [14, 6, 14, 12] reflected [0, 22, 4, 11] monic gcd = 1
+nonvanishing constants, Veronese and centered rank thresholds verified
+homogeneous valuation comparisons via exact elimination: 19
+
+=== reduction ===
+trace eigenvalues for ranks two and three: 16 12
+twisted cubic: 5 homogeneous cases and the weighted exception verified
+Hilbert dimensions and degree-four ideal counts verified
+anchored kernel through fourth order verified from 32g^3 - 12qqg
+parabola: non-null obstruction 9, D^2 = 19, coefficient of c^2 = 12
+parabola: J45, J36, alpha, beta, F66 = 7 1 19 1 10
+double scale: a^2, total, J42, W44, final obstruction = 19 1 22 9 13
+double scale: verified weights and pole bounds on 41 monomials
+
+=== rows ===
+double: correction -h/(1+840h) on (1,2,3,7), t,t^2,z,t^3 annihilated
+lower: two X-duals with identical 1,T,X,Z readings, Y readings 0 and 1
+double: W support 16 terms, max 2 transverse factors per side, W44=9
+Section 6 tail: fifth coefficient 3456/1715 = 4 mod 23, two failed bounds and one control PASS
+
+=== seams ===
+algebra + contact: g>=3d 4
+algebra + lower: 2d<g<3d 1
+boundary: f+g=5d 2
+double: f=g=2d 1
+general I-II: g=2d 1
+general III: g>2f 5
+general IV: g=2f 5
+middle II: g<d+f 1
+middle III-IV: g>=d+f 6
+quad + parabola: f=d 6
+quad: g<2d 4
+small: f+g<5d 2
+triple: f>3d 6
+upper: f+g>5d 14
+cells incl. boundaries: 58 strict affine tests: 167
+
+=== valuation_check ===
+Section 8, equality R,S (ascending): [8, 0, 8, 0, 14, 0, 12, 0, 4] [0, 0, 15, 0, 21, 0, 16, 0, 16, 0, 7, 0, 5]
+Section 8, upper range D35,D55: [12, 8] [0, 1, 8]
+parabola/middle J45,J36,alpha,beta,F66: 7 1 19 1 10
+Section 6 j,W44,residue: 22 9 13
+Section 8, lower range: both degree <=2 identities by interpolation
+Section 3: rank eight and gcd(f(t),f(1-t))=1
+Section 3 endpoint checks: 2300
+Section 6 seven-point functional: [7, 2, 1, 20, 16, 13, 10]
+Section 9 tangent: D3 and residual tensor verified
+Section 10: C=1,5 terminal equations verified
+
+=== geometry_regular ===
+D=0 5 5 [21, 10, 20, 16, 22, 1]
+D=0 5 6 [19, 10, 0, 12, 6, 1]
+D=0 6 6 [17, 3, 19, 19, 12, 7, 2, 1]
+D!=0 Sylvester 12 4 53
+D!=0 Sylvester 15 6 76
+D!=0 Sylvester 22 8 162
+C=-1, b=0: repeated root u=6, original Q46=15
+B direct resultants degrees [110, 150]
+Direct resultant gcd multiplicities [1, 4, 4, 8]
+factor [17, 1] degree 0 
+factor [1, 1] degree 2 nonzero obstruction [3]
+factor [5, 1] degree 2 nonzero obstruction [2]
+factor [16, 12, 1] degree 2 nonzero obstruction [17, 11]
+PASS
+
+=== geometry_special ===
+C=1 tangent: weighted quotient and residual tensor PASS
+C=1, Z3=0, p=5, w=j=0: 55 entry 3+8*b^2, b^2=9, obstruction 6
+C=5, Z3=0, p=3, w=j=0: 55 entry 19+8*b^2, b^2=7, obstruction 6
+C 5, z3!=0, g=0, A 4 obstruction [12]
+C 5, z3!=0, g=0, A 16 obstruction [16]
+C 1, z3!=0, direct pivots for v, w, d modulo 23 [7, 15, 15]
+C 1, z3!=0, normalized obstructions [10, 0, 21, 0, 1] [15, 0, 11, 0, 15, 0, 1]
+PASS
+
+=== geometry_kernel ===
+Section 9, two lifts, diagonal obstructions PASS
+Section 6 j,W,obstruction 22 9 13
+Section 6.1 adjusted row: pivot cross orders >= 2,2,3,3 and both cubic equations PASS
+Sections 6-7 leading corrections, obstruction 19 1 10
+Section 4 four leading coefficients for every root type PASS
+PASS
+
+=== length9 ===
+length 9: U row vanishes, T^3 row = 8*S*W+12*S^3*W != 0
+
+All ten computations passed. See CHECKS.md for their scope.

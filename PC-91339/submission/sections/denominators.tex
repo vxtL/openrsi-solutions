@@ -1,0 +1,491 @@
+\section{Excluding nonintegral inner products}\label{sec:denom}
+
+\begin{proposition}\label{den:integral}
+All entries of the Gram matrix are integral at the chosen place.
+\end{proposition}
+
+We prove the proposition throughout this section. Suppose the smallest
+valuation of an entry is $-m<0$. Multiply the form by $H$ with $v(H)=m$
+and write $x\cdot y$ and $q(x)$ for the resulting pairing and square.
+The samples have square $H$, all pairings are integral, and some pairing
+is a unit. In this section $K$ denotes the matrix in \eqref{eq:kernel},
+including its diagonal correction, and $t_x=q(x)$ for any representative.
+We may rescale individual representatives in $K$.
+All moment sums in \eqref{eq:scaledmom} use the original samples.
+We work over the algebraic closure of the residue field when necessary
+and extend $v$ without changing its values on the ground field.
+
+We use the following consequence of vanishing moments repeatedly.
+If a nonempty proper subset of the indices
+has nonzero residue scalars $\lambda_i$ with
+$\sum\lambda_i^4=\sum\lambda_i^6=0$, then the $\lambda_i^2$ take at
+least three values. Indeed, the second and third powers of at most two
+distinct nonzero scalars give independent columns, and each multiplicity
+is nonzero in characteristic $23$.
+
+\subsection{Elimination at two or three samples}
+
+Choose two samples $a,b$ as anchors with $g=a\cdot b$ a unit and set
+$W=\Span(a,b)^\perp$. Consider representatives on the two sides,
+\[
+ x=a+\beta b+u,\qquad y=\alpha a+b+w,\qquad
+ u,w\in W,\quad \alpha,\beta\in\mathfrak m,\quad t_x,t_y\in O(m).
+\]
+Suppose $q(u)\in O(D)$ and $q(w)\in O(E)$ for $0<D,E\le m$.
+Then $\beta\in O(D)$ by $\beta(2g+H\beta)=t_x-H-q(u)$, and
+$\alpha\in O(E)$. Write $C$ for the anchor block of $K$,
+$F_x=(K_{ax},K_{bx})^T$, and
+\[
+ T_{xy}=K_{xy}-F_x^TC^{-1}F_y .
+\]
+The off-diagonal entry of $C$ is a unit, the diagonal of $C^{-1}$
+is in $O(3m)$, and $\rank T\le1$, including the zero anchor rows.
+Since $a\cdot x\in O(D)$ and $b\cdot x=g+O(m+D)$, we have
+\begin{equation}\label{den:column}
+ F_x-C_{\cdot a}=\bigl(O(3D),O(m+D)\bigr)^T,\qquad T_{xx}\in O(3D).
+\end{equation}
+The second bound follows by expanding the pairing with $C^{-1}$.
+Interchanging the anchors gives the analogous bounds for $y$.
+Thus $T_{xy}^2=T_{xx}T_{yy}$ gives $T_{xy}\in O(3(D+E)/2)$, and
+expansion gives $K_{xy}-K_{ab}\in O(D+E)$. Consequently
+\begin{equation}\label{den:cross}
+ u\cdot w\in\mathfrak m\quad\Longrightarrow\quad u\cdot w\in O(D+E).
+\end{equation}
+Indeed $x\cdot y=g+H(\alpha+\beta)+g\alpha\beta+u\cdot w$ then
+reduces to $\bar g$. The factor left after dividing the difference
+of cubes by $x\cdot y-g$ reduces to $3\bar g^2\ne0$, and the length
+corrections are in $O(2m)$. Equality of cubes alone would allow a
+nontrivial cube root of unity.
+
+For a family $x_i$ on the first side including $x_0=a$, suppose
+$u_i\cdot u_j\in O(D)$ for all $i,j$. Choose $v(h)=D$ and put
+\[
+ s_i=\overline{t_{x_i}/h},\quad
+ p_{ij}=\tfrac12\bigl(s_i+s_j-\overline{q(u_i-u_j)/h}\bigr),\quad
+ P_{ij}=32p_{ij}^3-12s_i s_j p_{ij}.
+\]
+Then $p_{ij}=\overline{x_i\cdot x_j/h}$ since
+$H(\beta_i-\beta_j)^2\in o(D)$. The diagonal correction disappears
+on reduction. Subtracting row and column $0$ leaves $T$ unchanged
+and replaces each $F_i$ in the correction by $F_i-F_0$. By
+\eqref{den:column} the resulting correction is in $o(3D)$. Thus
+\begin{equation}\label{den:double}
+ \overline{T_{ij}/h^3}=P_{ij}-P_{i0}-P_{0j}+P_{00}.
+\end{equation}
+These double differences have rank at most one, also after changing
+the base index by further differencing. On any subset with
+$q(u_i-u_j)\in o(D)$ one has
+\[
+ P_{ij}=4(s_i^3+s_j^3)+6s_i s_j(s_i+s_j).
+\]
+Three distinct $s_i$ would give rank two since the centered columns
+$s,s^2$ are independent and the cross coefficient is $6$.
+
+\begin{lemma}\label{den:three}
+Allow a further common rescaling of the form. Suppose three anchors
+$a_1,a_2,a_3$ have pairwise unit pairings and squares in $O(M)$ for
+$M>0$. Let $n$ be a unit normal, $q(n)=1$. For $j=1,2$ consider a
+group containing $a_j$ with representatives
+\[
+ y=a_j+\Delta+c n,\qquad
+ \Delta\in\sum_{i\ne j}\mathfrak m a_i,\quad c\in\mathfrak m,\quad
+ t_y\in O(M).
+\]
+For $v(h)=M$, the residues $\overline{t_y/h}$ cannot take at least
+three values in each group.
+\end{lemma}
+
+\begin{proof}
+The Gram and kernel blocks of the anchors are both invertible modulo
+$\mathfrak m$, having zero diagonal and nonzero off-diagonal entries.
+For the kernel block $A$ and anchor columns $F_y$ we therefore have
+$K_{yz}=F_y^TA^{-1}F_z$ by the rank bound.
+
+First $\Delta\in O(\min(M,2v(c)))$ in anchor coordinates. Otherwise,
+in group one let the least coefficient valuation be $b<\min(M,2v(c))$.
+Write $g=a_1\cdot a_2$, $l=a_1\cdot a_3$, $f=a_2\cdot a_3$.
+Since $2a_1\cdot\Delta=t_y-t_{a_1}-q(\Delta)-c^2\in o(b)$, we have
+$\Delta=\theta(l a_2-g a_3)+o(b)$ with $v(\theta)=b$. Thus the changes
+in pairings with $a_2,a_3$ are $-\theta gf,\theta lf$ modulo $o(b)$.
+The first entry of $F_y-A_{\cdot1}$ is in $O(3b)$ and its other two
+entries equal $\theta(-3fA_{12},3fA_{13})$ modulo $o(b)$.
+The square of $(0,X,Y)^T$ under the reduced inverse is
+$-(A_{13}X-A_{12}Y)^2/\det A$ in residue notation. Thus the square
+of the difference column has valuation $2b$, whereas it equals
+$K_{yy}-2K_{a_1y}+K_{a_1a_1}\in O(3b)$. This proves the bound in
+either group.
+
+If every $2v(c)>M$ in a group, its pairwise differences have square
+in $o(M)$. Eliminate its anchor and one other anchor as in
+\eqref{den:double}. The two entries of each difference column are
+in $O(3M),O(M)$, so the correction after differencing is in $o(3M)$
+even for unequal anchor squares. Three distinct residues are impossible.
+Thus, if both groups have three values, choose $y_j$ in each with
+$b_j=v(c_j)\le M/2$. Then $\Delta_j\in O(2b_j)$. The difference
+\[
+ K_{y_1y_2}-K_{a_1y_2}-K_{y_1a_2}+K_{a_1a_2}
+\]
+is a pairing of difference columns in $O(2b_1+2b_2)$. Yet its leading
+term is $96g^2c_1c_2$. Terms involving only one increment cancel,
+products of the two tangential increments lie in $O(2b_1+2b_2)$,
+and length corrections lie in $O(2M)$. This contradicts $b_1+b_2>0$.
+\end{proof}
+
+\subsection{Projection and interpolation}
+
+Let $r$ be the rank of the reduced scaled Gram matrix, so $2\le r\le4$.
+Choosing basis vectors in the quotient by its radical gives an
+invertible principal block of size $r$. Project orthogonally onto the
+corresponding anchors before reducing. Projection coordinates and their
+dual pairings are integral by inversion of this block. All pairings
+of the complementary components reduce to zero by the Schur complement.
+The projected residues $p_i$ span a nondegenerate space of dimension
+$r$, are isotropic, and have zero moments of degrees $2,4,6$. Moreover
+\[
+ \rank\bigl((p_i\cdot p_j)^3\bigr)_{ij}\le3 .
+\]
+Let $X$ consist of the distinct projective points of nonzero $p_i$.
+Whenever quartics and sextics separate each point of $X$, at every
+point the scalars $p_i=\lambda_i p$ have at least three distinct
+squares by the two moment sums. We repeatedly use
+\begin{equation}\label{den:rank}
+ \rank(VDV^T)\ge 2\rank V-n
+\end{equation}
+for invertible $n\times n$ matrices $D$, by the dimension of $\ker V$.
+
+For $r=3$ the isotropic conic has parametrization $(s^2,st,t^2)$
+in suitable coordinates. The cubed pairing is a nonzero multiple of
+the sixth power of a binary determinant, nondegenerate on the seven
+sextic monomials by the binomial expansion. Their evaluation rank is
+$\min(|X|,7)$, so \eqref{den:rank} gives $3\le |X|\le5$. Products of
+linear forms separate these points in degrees four and six, padding
+the degree by a form nonzero at the target. Take three points as
+anchors. Their mutual pairings are units, and projection onto them
+only changes the reduced coordinates by an isomorphism, since pairings
+with them determine those coordinates. At the first two points divide
+each sample by its own anchor coordinate. Its normal coefficient
+reduces to zero since its square does. The squares divided by $H$
+reduce to $\lambda_i^{-2}$ using the respective anchor as representative.
+Lemma~\ref{den:three} gives a contradiction for $M=m$.
+
+We record a partition criterion for the case $r=4$.
+
+\begin{lemma}\label{den:partition}
+A finite indexed family of vectors can be partitioned into three independent
+sets, possibly empty, if every subfamily $U$ satisfies
+$|U|\le3\rank U$.
+\end{lemma}
+
+\begin{proof}
+Choose disjoint independent sets $I_1,I_2,I_3$ covering as many indices
+as possible. Start from an uncovered index $e_0$. An index can terminate
+in group $j$ if its vector is outside $\Span I_j$. Otherwise draw an
+edge labelled $j$ to each index occurring with nonzero coefficient
+in its expansion in $I_j$. If a terminating index is reachable, take
+a shortest path to one. Along each edge replace the target in its
+group by the source, and add the final index to its terminating group.
+For each group the replacement matrix on the removed indices, in path
+order, is triangular with nonzero diagonal. A coefficient on a later
+removed index would yield a shortcut. Thus the simultaneous replacements
+preserve each span and independence, and the final addition increases
+coverage since the path is simple. This is impossible. Hence all
+reachable indices $U$ lie in the span of $I_j\cap U$ for every $j$.
+Counting these three bases and $e_0$ gives $|U|>3\rank U$.
+\end{proof}
+
+For $r=4$ write the quadratic form as a two-by-two determinant. Its
+projective zero set is $\mathbb P^1\times\mathbb P^1$, and the pairing
+is proportional to the product of the two binary determinants.
+Cubing gives a nondegenerate pairing on the sixteen monomials of
+bidegree $(3,3)$, which span the restrictions of cubics. Thus the
+cubic evaluation rank is at most nine by \eqref{den:rank}.
+
+No row of the cubed pairing on $X$ is zero, since $X$ spans. Orthogonal
+points have proportional rows because their images in the nondegenerate
+quotient of this matrix span a totally isotropic subspace in dimension
+at most three. Conversely proportionality implies orthogonality by the
+zero diagonal. If four points have the same first parameter, their
+rows are proportional. On these rows the columns from outside this
+ruling line are proportional nonzero evaluations of cubes of binary
+linear forms in the second parameter. Four values determine a cubic,
+so the linear forms are proportional. All outside points then have
+the same second parameter. Two intersecting lines cannot span the space.
+Thus any ruling line contains at most three points, and the same bound
+holds on every line. A plane section consists of two ruling lines or a
+smooth conic, the latter containing at most five points by the preceding
+conic rank bound. Every plane therefore contains at most six points.
+
+In any subset of at most ten points, quotient by a chosen target.
+Subfamilies of the remaining vectors of ranks one, two and three have
+sizes at most two, five and nine. Lemma~\ref{den:partition} partitions
+them into three independent groups in the quotient. Each original
+group admits a linear form vanishing on it and nonzero at the target.
+Their product separates the target. The cubic rank bound now gives
+$|X|\le9$ and separation on all of $X$, hence three distinct squares
+at each point. Three pairwise nonorthogonal points would contradict
+Lemma~\ref{den:three} as before. Here the full reduced coordinates
+coincide within each group after normalization.
+
+Orthogonality is an equivalence relation by row proportionality. There
+must now be exactly two classes, spanning complementary totally
+isotropic planes. Choose independent pairs $a,a'$ and $b,b'$ in the
+two classes, using the same letters for sample lifts. The projections
+of $a',b'$ onto $W=\Span(a,b)^\perp$ reduce to independent isotropic
+directions $A,B$, since their projections onto the anchor plane reduce
+to multiples of $a,b$ respectively. These two lifts in $W$ have unit
+Gram determinant, so all samples have integral coordinates in the
+resulting basis. Within their lattice split off their sum, of unit
+square, then normalize it and its orthogonal complement by square
+roots of units. This gives orthonormal coordinates preserving the lattice.
+
+At $[a]$ normalize as above and choose $x$ with $s=\min v(u)\le m/2$
+in these coordinates. Otherwise \eqref{den:double} with $h=H$ rules
+out three distinct squares. Likewise choose $y$ at $[b]$ with
+$t=\min v(w)\le m/2$. Both $s,t$ are positive. By \eqref{den:column}
+with $D=2s$, integrality of $T_{b'b'}$ gives $T_{xb'}\in O(3s)$ and
+$K_{xb'}-K_{ab'}\in O(3s)$. The pairings with $b'$ reduce to the same
+unit, so their difference lies in $O(3s)$ since $2m\ge3s$.
+As $\beta\in O(2s)$, the leading direction of $u$ is perpendicular to
+$B$, hence lies on $B$. Similarly $w$ has leading direction $A$.
+Thus $v(u\cdot w)=s+t$, contradicting \eqref{den:cross} with $E=2t$.
+
+\subsection{Two isotropic axes and the samples projecting to zero}
+
+It remains to treat $r=2$. Use $a,b$ as anchors with projection
+coordinates $\xi,\eta$. The nonzero projected residues lie on one
+of the two isotropic axes. Call the corresponding index sets the
+first and second sides, and the other samples central. Divide the
+samples on each side by $\xi_i$ and $\eta_j$ respectively to obtain
+$x_i=a+\beta_i b+u_i$ and $y_j=\alpha_j a+b+w_j$. The pure fourth
+and sixth moments give at least three distinct $\bar\xi_i^2$ and at
+least three distinct $\bar\eta_j^2$. Set
+\[
+ D=\min\{m,\min_{i,i'}v(u_i\cdot u_{i'})\},\qquad
+ E=\min\{m,\min_{j,j'}v(w_j\cdot w_{j'})\}.
+\]
+Interchanging sides, assume $0<D\le E\le m$. Both minima are attained
+by pairings, since otherwise \eqref{den:double} with $h=H$ gives a
+contradiction on that side. All $u_i\cdot w_j$ reduce to zero and
+therefore lie in $O(D+E)$ by \eqref{den:cross}.
+
+Choose $v(\rho)=D/2$, $v(\sigma)=E/2$, using $\sqrt H$ whenever the
+corresponding exponent is $m/2$. The integral span of the $u_i/\rho$
+contains a vector $n_1$ of square one by polarization and taking a
+square root of a unit. Similarly obtain $n_2^0$ from $w_j/\sigma$.
+Their pairing lies in $O((D+E)/2)$. Orthogonalize $n_2^0$ against
+$n_1$ and normalize to $n_2$. Then
+\begin{equation}\label{den:axes}
+ u_i=\rho U_i n_1+O(D+E/2)n_2,\qquad
+ w_j=O(E+D/2)n_1+\sigma V_j n_2 .
+\end{equation}
+Indeed $u_i\cdot n_1\in O(D/2)$ and $u_i\cdot n_2^0\in O(D+E/2)$,
+and orthogonalization preserves the second bound. Both $U_i,V_j$
+are integral and each family has zero and nonzero residues by the
+anchors and attainment of the minima.
+
+For any central sample write
+\[
+ z=\xi a+\eta b+Xn_1+Yn_2,\qquad
+ l=v(\xi)>0,\quad \kappa=v(\eta)>0,\quad R=\min(m,l+\kappa),
+\]
+allowing infinite valuations. The entries of $F_z$ have valuations at
+least $3\min(\kappa,m)$ and $3\min(l,m)$ respectively, hence
+$T_{zz}\in O(3R)$ and $T_{x_i z}\in O(3(D+R)/2)$. We claim
+\begin{align}
+ v(x_i\cdot z),\ v(u_i\cdot z),\ v(\rho X)&\ge\min(\kappa,D),
+ \label{den:central}\\
+ v(X)\le D/2,\quad \kappa<D&\quad\Longrightarrow\quad
+ v(\rho X)=\kappa .\label{den:sharp}
+\end{align}
+The corresponding statements hold with the two sides interchanged.
+In fact \eqref{den:column} gives
+\begin{equation}\label{den:kerbound}
+ v(K_{x_i z}-K_{az})\ge
+ \min\{3D,m+D+3\min(\kappa,m),3(D+R)/2\}.
+\end{equation}
+Thus $v(K_{x_i z})\ge3\min(\kappa,D)$. A pairing of valuation below
+$\min(\kappa,D)$ would have its cube strictly dominate the length
+term. Subtracting the anchor components and using the construction of
+$n_1$ gives \eqref{den:central}. On the other side orthogonalization
+changes the bound for $\sigma Y$ by a term of valuation at least
+$E+v(\rho X)>E$, apart from unit scaling.
+
+If $\kappa<J=v(\rho X)\le D$, choose $\bar U_i\ne0$. By
+\eqref{den:axes}, $v(x_i\cdot z-a\cdot z)=J$, since $\beta_i b\cdot z$
+and the $n_2$ contribution have valuation greater than $D$.
+Since $v(a\cdot z)=\kappa<J$, the leading term of the difference
+of cubes has valuation $2\kappa+J$. The length terms have valuation
+at least $2m+\kappa>2\kappa+J$. Yet $R\ge\kappa$ and $\kappa<D\le m$
+give
+\[
+ 2\kappa+J\le 2\kappa+D
+ <\tfrac32(D+\kappa)\le\tfrac32(D+R).
+\]
+Also $2\kappa+D<3D$ and $2\kappa+D<m+D+3\kappa$. All three
+bounds in \eqref{den:kerbound} therefore exceed the valuation of
+the kernel difference. This contradiction proves \eqref{den:sharp}.
+
+\paragraph{Interpolation on one side.}
+Suppose some central $z$ has $v(X)<D/2$. Choose one with $\kappa$
+minimal among such samples. Equations \eqref{den:central} and
+\eqref{den:sharp} give $\kappa=v(\rho X)<D$. Since
+$2v(X)=2\kappa-D<\kappa$, the square equation
+\begin{equation}\label{den:length}
+ H=H(\xi^2+\eta^2)+2g\xi\eta+X^2+Y^2
+\end{equation}
+forces $v(Y)=v(X)<D/2\le E/2$. The interchanged bounds give
+$l=v(\sigma Y)=\kappa+(E-D)/2\ge\kappa$.
+
+The form $L(x)=(z\cdot x)/(a\cdot z)$ is integral on both sides by
+\eqref{den:central} and its counterpart. For another central $z'$,
+minimality gives $v(X')\ge\kappa-D/2$. Also
+$v(Y')\ge\kappa-D/2$, since otherwise
+$l'=E/2+v(Y')>2v(Y')$ and $Y'^2$ alone has lowest valuation in
+\eqref{den:length}. Hence $R'\ge2\kappa-D$ by that equation, and
+\[
+ R+R'\ge\min(m,2\kappa)+\max(0,2\kappa-D)\ge2\kappa .
+\]
+For the last inequality, if $2\kappa>m$, use $m\ge D$ in
+$m+2\kappa-D\ge2\kappa$. Thus $T_{zz'}\in O(3\kappa)$, as is the correction since
+$F_z\in O(3\kappa)$. The cube term gives $v(z\cdot z')\ge\kappa$,
+proving integrality on all samples.
+
+By \eqref{den:axes}, $\overline{L(x_i)}=1+c\bar U_i$ with $c\ne0$.
+The bound in \eqref{den:kerbound} exceeds $3\kappa$ since
+$D,R>\kappa$. Dividing by $(a\cdot z)^3$ and reducing gives
+$(1+c\bar U_i)^3=1$, so at most three
+values of $\bar U_i$ occur. Both $Hq^*(L)=H^2/(a\cdot z)^2$ and
+$H\xi(z)/(a\cdot z)$, the scaled dual pairing with $\xi$, are integral.
+It follows for every value $u$ that
+\begin{equation}\label{den:groups}
+ \sum_{\bar U_i=u}\bar\xi_i^4=\sum_{\bar U_i=u}\bar\xi_i^6=0.
+\end{equation}
+Indeed the mixed moments $\xi^{n-j}L^j$ for $n=4,6$ and $0\le j\le2$
+vanish on reduction. Only the first side contributes, with values
+$\bar\xi_i^n(1+c\bar U_i)^j$, which suffice for interpolation.
+
+If instead all central $v(X)\ge D/2$, use $L(x)=(x\cdot n_1)/\rho$.
+It is integral on all samples by \eqref{den:axes}, its dual pairing
+with $\xi$ is zero, and $Hq^*(L)=H/\rho^2$ is integral. Now
+$\overline{L(x_i)}=\bar U_i$, so \eqref{den:groups} still holds if at
+most four values occur, by interpolation through degree three.
+
+\paragraph{Excluding $D<m$.}
+In \eqref{den:double} take $h=\rho^2$. If $D<m$, all $s_i=0$ and
+$P_{ij}=-4(\bar U_i-\bar U_j)^6$. With base value zero the double
+differences pair the columns $u,u^2,\ldots,u^5$ by an invertible
+anti-diagonal matrix. For $N$ distinct values including zero,
+\eqref{den:rank} gives $1\ge2\min(N-1,5)-5$, so $2\le N\le4$.
+Thus \eqref{den:groups} holds in both cases.
+
+Divide the pairing by $\rho^2$ and take anchors $a,x_{i_*},\rho^2 b$
+with $\bar U_{i_*}\ne0$. Their pairings are units, the first pair
+reducing to $-\bar U_{i_*}^2/2$, and their squares lie in $O(m-D)$.
+The basis $a,\rho^2 b,\rho n_1,\rho n_2$ has integral invertible
+Gram matrix for this form. In this basis $x_i$ has residue determined
+by $\bar U_i$, since $\overline{\beta_i/\rho^2}=-\bar U_i^2/(2\bar g)$
+by its square equation. Changing to the three anchors and a unit
+normal preserves integrality. In the groups with $u=0$ and
+$u=\bar U_{i_*}$ the respective anchor coefficients reduce to one.
+After normalizing these coefficients, the squares divided by $H/\rho^2$ reduce to
+$\bar\xi_i^{-2}$. By \eqref{den:groups} each group has at least
+three values, contrary to Lemma~\ref{den:three} with $M=m-D$.
+
+\subsection{Equal valuations on the two axes}
+
+Now $D=E=m$ and $\rho=\sigma=\sqrt H$. For the first side put
+$u=\bar U_i$, $s=\bar\xi_i^{-2}$, $z=(s-u^2)/2$. Primes denote another
+row. In \eqref{den:double} we obtain
+\begin{equation}\label{den:polynomial}
+ P=32p^3-12ss'p,\qquad p=z+z'+uu',\qquad s=2z+u^2.
+\end{equation}
+At a fixed $u$ there are at most two values of $s$ by the double
+difference test, since $p=(s+s')/2$ there. Thus \eqref{den:groups}
+is impossible. The interpolation argument on the two sides now gives
+$v(X),v(Y)\ge m/2$ for every central sample and at least five distinct
+parameters on either side.
+
+The mixed terms of \eqref{den:polynomial} pair the blocks
+\[
+ (u),\quad (z,u^2),\quad (u^3,uz),\quad (z^2,u^2z),\quad (uz^2)
+\]
+in reverse order. Expanding gives the three blocks up to transposition
+\[
+ (96),\qquad
+ \begin{pmatrix}48&-24\\-24&84\end{pmatrix},\qquad
+ \begin{pmatrix}20&-24\\-24&144\end{pmatrix}.
+\]
+All are invertible modulo $23$. By \eqref{den:rank} the eight centered
+columns have rank at most four, so adjoining the constant to the
+uncentered columns gives rank at most five. If there are exactly five
+$u$ values, interpolation to degree four in the sixth moments gives
+$\sum_{\bar U_i=u}\bar\xi_i^6=0$ at each. Thus each has at least two
+distinct $s$. Within-group row differences have rank three on
+$z,uz,u^2z$ and vanish on the four independent columns
+$1,u,u^2,u^3$. This gives rank at least seven, a contradiction.
+
+Choose one row for each of the at least six distinct $u$. If $z$ is
+a polynomial of degree at most three in $u$, it must be affine.
+Indeed for degrees two and three respectively the pairs
+$(u^2z,uz^2)$ and $(uz,u^2z)$ supply leading degrees four and five,
+giving rank six. Otherwise $1,u,u^2,u^3,z$ form a basis, whence
+\[
+ (u-c)z=A(u),\qquad (u^2-d)z=B(u),\qquad z^2=C(u)+b z
+\]
+for polynomials of degree at most three. The equality
+$(u^2-d)A=(u-c)B$ holds identically by its degree, so $\deg A\le2$.
+Likewise $A^2=(u-c)^2 C+b(u-c)A$ identically, giving $A(c)=0$.
+Thus $z=\alpha u+\beta$ on all but at most one chosen row.
+
+On these at least five rows write $\tau=u+\alpha$, $b_0=2\beta-\alpha^2$.
+Then $p=\tau\tau'+b_0$ and $s=\tau^2+b_0$. Centering at one of these
+rows gives three independent columns from $\tau,\tau^2,\tau^3$.
+The coefficient submatrix on the last two is $\diag(84b_0,20)$,
+so the rank bound forces $b_0=0$. For any omitted row, including a
+repeated parameter, write $w=u+\alpha$ and $c_0=(s-w^2)/2$.
+Its pairing with the chosen rows is $\tau w+c_0$. On those rows
+$P=20\tau^3(\tau')^3$, so the omitted kernel row must be a constant
+plus a multiple of $\tau^3$ by the rank-one double difference bound.
+Comparing linear and quadratic coefficients yields
+\[
+ 96wc_0^2=(96w^2-12s)c_0=0.
+\]
+Since $s\ne0$, this gives $c_0=0$. We conclude on the entire first side
+that $s=(u+\alpha)^2$, and analogously on the second with its own shift.
+
+\paragraph{The final second moment.}
+For a central sample $z_c$ put $w=\overline{X/\rho}$ and
+$w'=\overline{Y/\rho}$. If $w\ne0$, then $\kappa\ge m$ by
+\eqref{den:sharp}, and if $w'\ne0$, then $l\ge m$. Thus whenever
+one is nonzero, \eqref{den:length} gives $w^2+(w')^2=1$.
+
+If both are nonzero, $F_{z_c}\in O(3m)$ and
+$\overline{T_{z_c z_c}/H^3}=20$. On the first side
+$\overline{x_i\cdot z_c/H}=\tau w+b'$ with $b'$ constant by
+\eqref{den:axes}. The correction divided by $H^3$ reduces to a constant
+since $F_{x_i}$ has constant residue. Hence
+\[
+ 32(\tau w+b')^3-12\tau^2(\tau w+b')
+\]
+must be a constant plus a multiple of $\tau^3$. Indeed the reduced
+first-side block of $T/H^3$ is
+$20(\tau^3-\tau_0^3)((\tau')^3-\tau_0^3)$ by \eqref{den:double},
+where $\tau_0$ denotes the anchor parameter. The linear coefficient
+$96w(b')^2$ gives $b'=0$. Since the anchor row of $T$ vanishes, the
+cross column is $(32w^3-12w)(\tau^3-\tau_0^3)$. A principal minor
+with the central row gives $(32w^3-12w)^2=400$. Applying the same
+argument on the other side makes $w^2,(w')^2$ roots of
+\[
+ f(t)=t(32t-12)^2-400=(t-1)(12t^2+3t+9)\quad\text{in characteristic }23.
+\]
+Two roots cannot sum to one since $f(0)\ne0$, the quadratic roots
+sum to $17$, and $f(1/2)=-1$. Consequently $w^2\in\{0,1\}$ in all cases.
+
+Choose an integral lift $\widehat\alpha$ of the first shift. The form
+$\ell(x)=(x\cdot n_1)/\rho+\widehat\alpha\,\xi(x)$ is integral on
+the samples with $Hq^*(\ell)$ integral. Its reduced square on the
+original first side is $\bar\xi_i^2(u+\alpha)^2=1$, on the second
+side zero, and on central samples zero or one. Both sides are nonempty.
+Thus the sum of its reduced squares is an integer from one to
+twenty-two modulo $23$, contrary to \eqref{eq:scaledmom}. This proves
+Proposition~\ref{den:integral}.

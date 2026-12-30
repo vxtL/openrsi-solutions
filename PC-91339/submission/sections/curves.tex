@@ -1,0 +1,226 @@
+\section{The sixth-order obstruction in characteristic 23}\label{sec:curves}
+
+By Proposition~\ref{prop:monogenic}, powers through degree six now
+form a basis. As the first three coefficient functionals kill $U,Z$
+on reduction, we have
+\[
+ p(T)=(1,T,Y(T),Z(T)),\qquad
+ (Y,Z)=\sum_{i=2}^6 p_iT^i,\qquad p_2=(c,0),\quad C=c^2\ne0 .
+\]
+All parameters in this section are residue-field variables. We can
+work over $\overline{\mathbb F}_{23}$. The two powers $T^7,S^7$ are
+zero throughout coefficient extraction. The matrix
+$K_{ij}=[T^iS^j]\mathcal K(p(T),p(S))$, $0\le i,j\le6$, has rank at
+most three. Its first two pivots give
+\begin{equation}\label{eq:L}
+ L_{ij}=K_{ij}-K_{i0}K_{0j}/20-K_{i1}K_{1j}/84,\qquad
+ \rank L\le1,\qquad H=L_{22}=84(C-5).
+\end{equation}
+
+\subsection{Recovering the transverse Gram matrix}
+Assume $C\ne1,5$. Let $G_{ij}=p_i\cdot p_j$ for $2\le i,j\le6$ and
+write $t_i=L_{2i}/H$, with $(t_2,t_3,t_4,t_5,t_6)=(1,b,u,w,v)$.
+Then $L_{ij}=Ht_it_j$. Put
+\[
+ R=TS+\sum_{i,j=2}^6 G_{ij}T^iS^j,\qquad N(T)=R(T,T).
+\]
+After removing $84G_{ij}$ from $L_{ij}$, the remainder is the
+coefficient of $T^iS^j$ in
+\begin{equation}\label{eq:rec}
+\begin{aligned}
+ &96R^2+32R^3-(96/5)N(T)N(S)-(144/84)TSN(T)N(S)\\
+ &\qquad -12R\big(N(T)+N(S)+N(T)N(S)\big).
+\end{aligned}
+\end{equation}
+This follows by expanding \eqref{eq:L} with
+$\mathcal K=32(1+R)^3-12(1+R)(1+N(T))(1+N(S))$.
+Every entry on the right has smaller index sum, so the recurrence
+determines $G$ uniquely. In particular
+\begin{align*}
+ G_{22}&=C,\qquad G_{23}=(C-5)b,\qquad G_{33}=(C-5)b^2+C-1,\\
+ \Delta&=CG_{33}-G_{23}^2=C(C-1)+5(C-5)b^2 .
+\end{align*}
+
+For clarity, if $az+d$ is a linear equation and $P=\sum_{i=0}^m P_i z^i$,
+we denote by $\mathcal L_z(az+d,P)$ the polynomial
+$\sum_iP_i(-d)^i a^{m-i}$. It vanishes at every common solution,
+including those where $a$ vanishes. A pseudo-remainder replaces a
+dividend $P$ of degree $n$ by
+$\operatorname{lc}(Q)P-\operatorname{lc}(P)z^{n-\deg Q}Q$ while
+$n\ge\deg Q$. This operation also preserves necessary vanishing.
+Our computations below use these operations and Sylvester determinants,
+as specified in Appendix~\ref{sec:replay}.
+
+\subsection{The collinear case}
+If $\Delta=0$, put $E_{ij}=CG_{ij}-G_{2i}G_{2j}$.
+This is $C$ times the Gram matrix in the one-dimensional nondegenerate
+orthogonal complement of $p_2$. Hence $E_{33}=0$ implies $E_{3j}=0$
+for all $j$, and $E$ has rank at most one. Here $b\ne0$.
+The equations $E_{34},E_{35},E_{36}$ are successively linear in
+$u,w,v$ with coefficient $5(C-5)b$. In the three equations
+\[
+ E_{44}E_{ij}-E_{4i}E_{4j}=0,\qquad
+ (i,j)=(5,5),(5,6),(6,6),
+\]
+eliminate $v,w,u$ in that order by $\mathcal L$ and take the
+pseudo-remainder in $b$ modulo $\Delta$. Remove powers only of
+$C,C-1,C-5,b$. The monic coefficient lists in ascending powers of
+$C$ are
+\[
+ (21,10,20,16,22,1),\quad(19,10,0,12,6,1),\quad
+ (17,3,19,19,12,7,2,1).
+\]
+Their gcd is one.
+
+\subsection{Independent quadratic and cubic coefficients}\label{sub:res}
+Suppose $\Delta\ne0$. Two-dimensionality makes all the minors
+$Q_{ij}=\det G_{(2,3,i),(2,3,j)}$ vanish. Write
+\[
+ (F,H_1,J,K_1,L_1,M)=(Q_{44},Q_{45},Q_{46},Q_{55},Q_{56},Q_{66}).
+\]
+Here $F$ denotes the minor, replacing the earlier kernel notation.
+It is quadratic in $u$ with leading coefficient $5(C-1)(C-5)$.
+The coefficients of $w$ in $H_1$ and of $v$ in $J$ are both
+$a=\tfrac12\partial_uF$. We must allow $a=0$.
+
+For each of $P=K_1,\mathcal L_v(J,L_1),\mathcal L_v(J,M)$, form
+\[
+       \Res_u\big(F,\mathcal L_w(H_1,P)\big).
+\]
+Remove all factors $C,C-1,C-5,\Delta$ by exact division. The three
+results involve only $C$ and $B=b^2$. Call them $R_1,R_2,R_3$.
+Their bidegrees are $(12,4),(15,6),(22,8)$ and they have
+$53,76,162$ terms respectively. We have allowed $B=0$.
+The direct Sylvester determinants $\Res_B(R_1,R_2)$ and
+$\Res_B(R_1,R_3)$ have degrees 110 and 150 in $C$.
+Their monic gcd, with factors $C,C-1,C-5$ removed, is
+\begin{equation}\label{eq:gcd}
+     (C-6)(C+1)^4(C+5)^4(C^2-11C-7)^8 .
+\end{equation}
+Any common solution survives this test. Even when the leading terms
+drop in degree, a common finite root gives a nonzero vector of powers
+in the nullspace of the specialized Sylvester matrix.
+
+For each distinct factor $d_0$ of \eqref{eq:gcd}, compute the gcd in
+$B$ over the field $\mathbb F_{23}[C]/(d_0)$. The quadratic factor
+has no root in $\mathbb F_{23}$. The nonconstant gcds all divide
+$h(C,B)^2$, where
+\[
+ h(C,B)=2+5C-2C^2-5C^3+(6+8C)B .
+\]
+This is also $\Res_u(F,a)$ up to nonzero constants and the factors
+$C,C-1,C-5,\Delta$ removed as above. Thus at a solution $h=0$,
+and $F$ is a genuine quadratic sharing a root with its derivative.
+Its only root satisfies $a=0$.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$d_0$ & Degree of $\gcd_B(R_1,R_2,R_3)$ & Residual obstruction\\
+\midrule
+$C-6$ & 0 & No common root\\
+$C+1$ & 2 & $3$\\
+$C+5$ & 2 & $2$\\
+$C^2-11C-7$ & 2 & $17+11C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column, pseudo-reduce $J,K_1$ by $a,h(C,b^2),d_0$
+in $u,b,C$ respectively. The first remainder has the form
+$\lambda w+\mu$. Apply $\mathcal L_w$ to the two remainders, then
+perform the same three reductions. Each displayed obstruction is a
+unit modulo its $d_0$. The operation does not divide by $\lambda$,
+which can vanish upon specialization.
+
+For instance, $C=-1$ and $b=0$ give $\Delta=2$ and
+$R_1=R_2=R_3=0$. Here $F=14(u-6)^2$, and at $u=6$ the original
+minor $H_1$ vanishes but $J=15$ independently of $w,v$.
+The entry 3 in the table is the obstruction after pseudo-reduction.
+This example illustrates why we must return to the original minors
+at multiple roots.
+
+\subsection{The singular values of the quadratic coefficient}
+It remains to treat $C=5,1$. In this subsection $d,g,h,k$ denote
+local coefficients, independent of the valuation and residue field notation. If $C=5$, the row $L_{2j}$ vanishes,
+so $Y_3=0$, where subscripts denote coefficients. If $C=1$ choose
+$c=1$ and put $D_{ij}=L_{ij}-L_{i2}L_{2j}/9=0$. Then $D_{33}=0$
+implies $Z_3=4Y_3$ up to sign.
+
+\paragraph{Vanishing transverse cubic coefficient.}
+When $Z_3=0$ write
+\[
+ Y=c(T^2+pT^4+wT^5+hT^6),\qquad Z=bT^4+jT^5+kT^6 .
+\]
+For $C=5$, the equations $L_{24}=6p+5=0$, $L_{25}=6w=0$
+give $p=3,w=0$. Remove the pivot $L_{33}=9$, calling the remainder
+$R$. We get $R_{44}=84(b^2-7)=0$ and $R_{45}=84bj+4w=0$.
+Thus $b^2=7$ and $j=0$. With $p=3$ and $w=j=0$ we obtain
+$R_{55}=19+8b^2=19+8\cdot7=6\ne0$.
+
+For $C=1$, the equations $D_{35}=8p+6=0$, $D_{36}=8w=0$ give
+$p=5,w=0$. Then $D_{44}=84(b^2-9)=0$ and $D_{45}=84bj+13w=0$
+imply $b^2=9$ and $j=0$. With $p=5$ and $w=j=0$ we obtain
+$D_{55}=3+8b^2=3+8\cdot9=6\ne0$.
+
+\paragraph{The case $C=5$ with $Z_3\ne0$.}
+Use local parameters
+\[
+ Y=c(T^2+uT^4+vT^5+wT^6),\qquad
+ Z=a(T^3+gT^4+dT^5+kT^6),\qquad A_*=a^2\ne0 .
+\]
+For the following calculation abbreviate $A_*$ by $A$.
+The equations $L_{24},L_{25},L_{26}=0$ read
+$6u+5=6v=-10A+u+6w-1=0$, giving $u=3,v=0,w=-6A-8$.
+For $P_{ij}=L_{33}L_{ij}-L_{3i}L_{3j}$ we find
+\begin{align*}
+ P_{44}&=5A^2-3Ag^2-8A-2,\\
+ P_{45}&=Ag(5A-3d-9),\\
+ P_{46}&=5A^2d-6A^2+3Ad-3Agk+7Ag^2+4A+11.
+\end{align*}
+If $g\ne0$, solve for $Ag^2,d,Agk$ successively and substitute.
+The next two necessary equations are
+\[
+ P_{55}=11(A-4)(A+4)=0,\qquad gP_{56}=13(A-6)(A-4)^2=0 .
+\]
+They imply $A=4$, which forces $g=0$ in $P_{44}$.
+If $g=0$ from the outset, $L_{34}=0$ and the diagonal entries
+$L_{33}=9-8A$, $L_{44}=8A+10$ leave only $A=4,16$.
+For $A=4$, row three must vanish and
+$L_{35}=-8Ad+11A-11=0$ gives $d=19$. But $L_{44}=19$,
+$L_{45}=0$, $L_{55}=12$. For $A=16$, row four must vanish and
+$L_{46}=8Ad-5A-9=0$ gives $d=21$.
+Now $L_{55}-L_{35}^2/L_{33}=16$. Both violate \eqref{eq:L}.
+
+\paragraph{The case $C=1$ with $Z_3\ne0$.}
+Write
+\[
+ Y=T^2+uT^3+vT^4+wT^5+dT^6,\qquad
+ Z=4(uT^3+gT^4+hT^5+kT^6),\qquad u\ne0 .
+\]
+The first equations are
+$D_{34}=10u(g-v)+2u=0$ and
+$D_{44}=10g^2-10v^2-2u^2+11v-9=0$.
+Since $u\ne0$, the first equation gives $g=v-1/5$. Substitution
+in the second gives, in characteristic 23,
+\[
+ D_{44}=10(v-1/5)^2-10v^2-2u^2+11v-9=7v-2u^2-4 .
+\]
+We next solve $(D_{35},D_{45})$ and $(D_{36},D_{46})$ in that
+order. For $j=4,5,6$, the equation $D_{3j}=0$ determines the
+respective difference $g-v,h-w,k-d$ with pivot $10u$.
+After substitution the coefficients of $v,w,d$ in the respective
+equations $D_{4j}=0$ are $7,7/2,7/2$, i.e.\ $7,15,15$ modulo 23.
+All are units. We obtain
+\begin{align*}
+ v&=17+20u^2, &g&=3+20u^2,\\
+ w&=10/u+18u+9u^3, &h&=5/u+14u+9u^3,\\
+ d&=16/u^2+9+6u^2+19u^4, &k&=8/u^2+6+5u^2+19u^4.
+\end{align*}
+The final necessary conditions are
+\[
+ u^2D_{55}=17u^4+12u^2+9=0,\qquad
+ u^3D_{56}=12u^6+19u^4+17u^2+19=0 .
+\]
+Their gcd in $\mathbb F_{23}[u]$ is one. This exhausts the possibilities
+in the one-generator algebra, including the lattice exponents
+$(d,f,g)=(r,2r,3r)$ for every positive integer $r$.

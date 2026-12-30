@@ -1,0 +1,379 @@
+\section{An intermediate second exponent}\label{sec:middle}
+
+Assume throughout this section that $d<f<2d$. Initially set
+$h=\pi^d,\ \kappa=\pi^{f-d},\ \ell=\pi^{g-2d}$. Thus $h=o(\kappa)$
+and
+\[
+ B=htt'+h\kappa yy'+h^2\ell zz',\qquad X=t^2,\quad L=ty,\quad Y=y^2.
+\]
+Write $U\odot V=UV'+VU'$ for the symmetric cross term.
+
+\subsection{The endpoint for the third exponent}
+
+Suppose $\ell=1$. Pivot on rows dual to $t,y$. In $F$ the inverse
+block is $O(1/(h\kappa))$ and the cross block is $O(h^2)$, so the
+Schur correction is $O(h^3/\kappa)=o(h^2)$. Modulo $t,y$ this gives
+$A XX'+84zz'=0$ on reduction. Since $\bar z$ survives the quotient,
+so does $\bar X$, and $\bar z=\bar c\bar X$ there, with
+$\bar c^2=-A/84=5$.
+
+We arrange for the pivot rows to kill both $X$ and $z$ exactly.
+Fix three rows giving a unit minor on $t,y,X$ and expand the restriction
+of $z$ in these columns. Apply to $(t,y,z)^t$ the transformation
+\[
+ R=(I+N/2)(I-N/2)^{-1},\qquad
+ N=\begin{pmatrix}0&0&-hu\\0&0&-(h/\kappa)v_1\\u&v_1&0\end{pmatrix}.
+\]
+Here $N$ is skew-adjoint for $\diag(1,\kappa,h)$, so $R$ preserves
+$B$. For integral parameters it fixes $t,y$ on reduction and sends
+$z$ to $z+ut+v_1y$ there. In the transformed expansion the first
+two coefficients are therefore constants plus $u,v_1$ modulo
+$\mathfrak m$, with identity Jacobian. Hensel lifting makes both
+zero exactly. Now take the three dual rows to $t,y,X$ obtained
+from the fixed rows, write $\rho$ for the third, and set $c=\rho(z)$.
+
+The cross block with the first two rows is now $O(h^2\kappa)$,
+since they kill $X,z$. Its Schur correction divided by $h^2$ is
+$O(h\kappa)$. Work on rows killing $t,y$. Pairing with $\rho$
+first modulo $\kappa$ gives $c^2=-A/84+O(\kappa)$ and
+$z=cX+O(\kappa)$, the latter also holding on the pivot rows.
+Expanding \eqref{eq:F} and using this approximation only in the
+order-$h$ terms of $F/h^2$ gives
+\begin{align*}
+ 84zz'+M&=0\pmod{h\kappa},\\
+ M&=A XX'+192\kappa LL'-D\kappa X\odot Y+A\kappa^2YY'\\
+ &\qquad+h\big(9t^3t'^3+j X\odot t^4\big),\qquad j=-Dc^2+A/7 .
+\end{align*}
+Indeed $C_0+192c^2=9+O(\kappa)$ since $e\ge6d$. We keep $j$
+in $\mathcal O$ at the indicated precision.
+
+All minors of order two of $M$ vanish modulo $h\kappa$. Put
+$m=M(\rho,\rho)=A+O(\kappa)$, $p=\rho(L)$, $q=\rho(Y)$ and
+$\beta=-D+A\kappa q$. For rows also killing $X$ the cross column
+is $\kappa(192pL+\beta Y)+O(h)$. The term $A\kappa^2qY$ can
+precede order $h$ and is retained. The full cross column enters
+the Schur complement quadratically, so the $O(h)$ remainder now
+contributes only $O(h\kappa)$. Hence modulo $h\kappa$,
+\[
+ 0=192\kappa LL'+A\kappa^2YY'+9h t^3t'^3
+ -m^{-1}\kappa^2(192pL+\beta Y)(192pL'+\beta Y').
+\]
+Set $u=192-\kappa(192p)^2/m$, $\lambda=-\kappa(192p)\beta/(mu)$,
+$W=L+\lambda Y$ and $v_*=A-\beta^2/m-u\lambda^2/\kappa$. Then
+\begin{equation}\label{mid:end}
+ u\kappa WW'+v_*\kappa^2YY'+9h t^3t'^3=O(h\kappa).
+\end{equation}
+Here $\lambda=O(\kappa)$ and $u,v_*$ reduce to $192,A-D^2/A=72$,
+both units. Dividing by $\kappa$ and reducing shows that $\bar L$
+vanishes modulo $\bar t,\bar y,\bar X$.
+
+The reduced positions $(1,\bar t,\bar y)$ span the plane and satisfy
+$C_6$, since $e-3f>0$. By Lemma~\ref{lem:plane}, $h_2\ge5$ and
+$h_3\ge7$. Thus the relation $ty-a t^2-bt-c_1y=0$ over $k$ gives
+the unique conic, and its three homogeneous linear multiples account
+for all cubic relations. In particular $\bar Y$ survives modulo
+$\bar t,\bar y,\bar X$, and $\bar t^3$ survives even modulo degree
+two since $t(y-at)$ does not divide $t^3$. Take residual rows dual
+to $Y,t^3$. On these rows $\diag(v_*\kappa^2,9h)+O(h\kappa)$ is
+invertible because the error has higher valuation than both diagonal
+entries. The rank-one term of \eqref{mid:end} cannot cancel it.
+
+\subsection{Restrictions above the endpoint}
+
+Now $\ell\in\mathfrak m$. Set $m_0=\pi^{\min(f-d,g-2d)}$.
+Expanding and
+completing a square gives
+\begin{equation}\label{mid:first}
+\begin{aligned}
+ F/h^2={}&(84/h)tt'+(84\kappa/h)yy'+A WW'+84\ell zz'\\
+ &+192\kappa LL'+72\kappa^2 YY'+hC_0t^3t'^3+O(hm_0),\\
+ W={}&X-(D/A)\kappa Y+(h/7)t^4 .
+\end{aligned}
+\end{equation}
+Indeed the order-$h$ terms involving $\kappa$ or $\ell$ are absorbed
+by the error, and $A-D^2/A=72$.
+Choose dual rows to $t,y,z$, pivoting on the first two. Let $P$
+denote the remaining rows after annihilating $t,y$, so that
+$\overline{Pz}\ne0$. Write $N=F/h^2-A WW'$ and denote pivot
+restrictions by $N_{00},W_0$. Both $N_{00}$ and
+$N_{00}+A W_0W_0^t$ have inverses of order $O(h/\kappa)$ by
+their dominant diagonal. The residual and cross blocks of $N$
+are $O(m_0)$. The zero Schur complement of $F/h^2$ therefore gives
+\[
+ \frac{A}{1+A W_0^tN_{00}^{-1}W_0}(PW)(PW)^t=O(m_0).
+\]
+The coefficient follows by applying the updated block to
+$N_{00}^{-1}W_0$ and is a unit. Taking diagonal entries gives
+$PX=O(m_0^{1/2})$, where fractional powers in bounds denote
+valuation thresholds. Consequently
+\begin{equation}\label{mid:approx}
+ X=b_0 t+c_0 y+O(m_0^{1/2}),\qquad
+ P(t^3)=c_0 PL+O(m_0^{1/2}).
+\end{equation}
+The coefficient $c_0$ of $y$ is a unit since otherwise
+$\bar t$ would have at most two values. The second equation follows
+by multiplying the first by $t$ and applying $P$. Thus $\bar y$
+is quadratic in $\bar t$ and $\overline{PL},\overline{PY}$ are
+independent by their degrees three and four.
+
+Since $\rank N\le3$, its Schur complement has rank at most one.
+The pivot rows kill $z$, so the cross block of $N$ is $O(\kappa)$
+and the correction $O(h\kappa)$. Put $U=P(t^3)-c_0PL$,
+$u=192+hC_0c_0^2/\kappa$ and $V=PL+(hC_0c_0/(\kappa u))U$.
+Completing the square in $PL$ gives a matrix of rank at most one
+\begin{equation}\label{mid:rankone}
+ u\kappa VV^t+84\ell(Pz)(Pz)^t+72\kappa^2(PY)(PY)^t+O(hm_0),
+\end{equation}
+since $hUU^t=O(hm_0)$. Here $u$ is a unit and $\bar V=\overline{PL}$.
+
+If $v(\ell)<2v(\kappa)$, then $\bar V,\overline{Pz}$ are proportional.
+Otherwise their dual rows give an invertible block in
+\eqref{mid:rankone}, as both $\kappa^2$ and $hm_0$ have valuation
+strictly larger than $\max(v(\kappa),v(\ell))$. Thus $\bar z$ has
+degree exactly three in $\bar t$. If $v(\ell)>2v(\kappa)$, using
+$V,PY$ instead gives the same contradiction to rank at most one.
+It remains to consider $\ell=\kappa^2$, equivalently $g=2f$.
+Pivot on $V$, with pivot of order $\kappa$ and cross entries
+$O(\kappa^2)$. The correction is $O(\kappa^3)$, so on rows
+annihilating $V$ we obtain after division by $\kappa^2$ and reduction
+\[
+ 84(Pz)(Pz)^t+72(PY)(PY)^t=0 .
+\]
+Thus $\bar z$ has degree exactly four, since $\overline{PY}$ remains
+nonzero in this quotient.
+
+For degrees $0,1,2,4$ on $1,t,y,z$, every sixth moment with at most
+five $z$ factors vanishes on reduction, by the strict pole bound
+below $3g\le e$. With $a$ factors of degree four we obtain every
+leading degree in $[4a,4a+2(6-a)]$. Taking $0\le a\le5$ covers
+zero through twenty-two. Comparing leading terms successively gives
+$\sum_i\bar t_i^j=0$ through degree twenty-two. Newton's identities
+give $\prod_i(S-\bar t_i)=S^{23}+b$ in $k[S]$, impossible since
+this has only one distinct root. We conclude that
+\[
+ 2d<g<2f,\qquad \deg_{\bar t}\bar y=2,\qquad \deg_{\bar t}\bar z=3 .
+\]
+The same moment argument with degrees $0,1,2,3$ gives vanishing
+through degree seventeen, also eighteen if $e>3g$. By the counting
+argument of Lemma~\ref{lem:lowerbound}, $\bar t$ has at least 19
+distinct values, or at least 20 if $e>3g$.
+
+\subsection{A common change of scale}
+
+We now change $h$ and use $T$ for a scaled parameter, denoting
+the diagonal restriction of $B$ explicitly. After a finite extension put
+\begin{gather*}
+ m=\min(f-d,g-2d),\qquad s^2=\pi^m,\qquad h=\pi^{d-m},
+ \qquad r=\pi^{f-d-m},\\
+ T=st,\qquad Y=s^2y,\qquad Z=s^2\pi^{(g-2d)/2}z,\\
+ X=T^2,\qquad L=TY,\qquad W=Y^2,\qquad U=X-rW/4 .
+\end{gather*}
+Then $s,h\in\mathfrak m$, $h=o(r)$ and
+$B=hb+h^2ZZ'$ with $b=TT'+rYY'$. Its diagonal is $hq+h^2Z^2$
+where $q=T^2+rY^2$. Formula \eqref{ed:expansion} gives
+\begin{equation}\label{mid:scaled}
+\begin{aligned}
+ G=F/h^2&=(84/h)(TT'+rYY')+H+hJ+O(h^2),\\
+ H&=A UU'+84ZZ'+192rLL'+72r^2 WW'.
+\end{aligned}
+\end{equation}
+Here $J$ is as in \eqref{ed:expansion} with $P=ZZ'$.
+
+Use interpolation through degree seventeen and put $R_i=s^{-i}[i]$.
+We will use rows in $s^{-6}\mathcal O^{23}$ taking integral values
+on all monomials in $T,Y,Z$, including $1$. Call such rows admissible.
+The original error in $G$ on two such rows is $o(h^2)$ since
+\[
+ v(h^4s^{12})=4d+2m<6d<3g\le e .
+\]
+Every coefficient in the power series expansion in $h$ is an integral
+polynomial in the three coordinates on each side. Thus this expansion,
+including the fourth order of $F$, remains valid on admissible rows.
+
+Suppose $E_j(Y,Z)=O(s^j)$ through $j=i-1$, where $4\le i\le6$.
+Then $Y,Z$ are polynomials in $T$ of degree at most $i-2$ with integral
+coefficients and zero constant, up to $O(s^{i-1})$. Indeed the
+coefficient of $t^j$ is $O(s^j)$ by the bound for $[j]$.
+Consequently for $\mu\in E_i$, $s^{-i}\mu$ is integral on every
+nonlinear monomial, since an error acquires another factor $O(s)$.
+If this row fails to be integral on $Y,Z$, multiplying by an element
+of $\mathfrak m$ of suitable valuation gives an admissible row nonzero
+on $(Y,Z)$ upon reduction, but zero there on $T$ and every nonlinear
+monomial.
+
+The bounds hold through $j=3$ by $Z=O(s^3)$ and
+\eqref{mid:approx}, where $m_0^{1/2}$ has valuation $v(s)$.
+In particular $p=\overline{R_2(Y)}\ne0$. The first two rows
+$R_1,R_2$ have an invertible reading matrix on $T,Y$, and their
+block in $G$ has inverse $O(h/r)$. For admissible rows annihilating
+$T,Y$, the cross block is integral, so $H$ vanishes on reduction.
+Let $\rho$ be $R_3$ after annihilating $T,Y$ using $R_1,R_2$.
+Its readings on $L,W$ reduce to $p,0$ since $L,W$ have orders at
+least $s^3,s^4$ and the leading quadratic coefficient of $Y$ is $p$.
+
+\subsection{The range below the sum of the first two exponents}
+
+If $g<d+f$, then $r\in\mathfrak m$ and $Z=s^3 z$.
+Since $\bar z$ has degree exactly three, $\rho(Z)$ is a unit.
+The vanishing of $\overline{H(\rho,\rho)}$ implies $\rho(U)$ is a
+unit as well, and
+\[
+ a=\rho(Z)/\rho(U),\qquad \bar a^2=-A/84=5.
+\]
+Thus $R_1,R_2,R_3$ give integral combinations dual to $T,Y,U$.
+In this subsection residual rows are admissible rows annihilating
+these three columns.
+
+Subtract $84ZZ'$ from $G$ to form a matrix $N$ of rank at most three.
+The block on the three dual rows is
+$\diag(84/h,84r/h,A)+O(r)$ and has integral inverse.
+Its cross block with residual rows is $O(r)$. Thus on any residual
+row $\eta$ the zero Schur complement gives
+$192r\eta(L)^2+O(r^2)+O(h)=0$. It follows that $\eta(L)$ vanishes
+on reduction, and the reduction of $H$ from the two pivots of $G$
+also gives $\overline{\eta(Z)}=0$.
+
+This proves admissibility of the divided rows through orders four
+and five by induction. In fact, if the bound fails at either stage,
+take the rescaled row constructed above, with a nonzero reduction on
+$(Y,Z)$. Its readings on $T,U,L$ vanish on reduction. Eliminate
+$T,Y$ using $R_1,R_2$, both zero on $L$ after reduction. Then eliminate
+$U$ using $\rho$. Since $\rho(L)$ is a unit and the resulting residual
+row vanishes on $L$ after reduction, the multiplier of $\rho$ reduces
+to zero. As $R_2(U)$ reduces to one, the multiplier of $R_2$ also
+reduces to zero, and the one of $R_1$ was already zero by the $T$
+reading. Thus both original readings on $Y,Z$ vanish on reduction,
+a contradiction.
+
+In fact $\eta(Z)=O(r)$ on every residual row. In the two-pivot
+Schur complement of $G$ the direct pairing of $\rho,\eta$ equals
+$84\rho(Z)\eta(Z)+O(r)$. The cross entries of $\rho$ are integral.
+Since $\eta$ kills $T,Y,U$, its cross entries are integral multiples
+of $\eta(Z)$ up to $O(r)$ by \eqref{mid:scaled}. The inverse pivot
+block is $O(h/r)$, so the Schur equation reads
+\[
+ \big(84\rho(Z)+O(h/r)\big)\eta(Z)=O(r)+O(h).
+\]
+As $\rho(Z)$ is a unit and $h/r\in\mathfrak m$, the coefficient on
+the left is a unit. This proves the bound even when $v(h)<2v(r)$.
+Expanding along the three dual rows now gives on every admissible row
+\[
+ Z=aU+\lambda T+\nu Y+O(r)
+\]
+with integral coefficients. Multiplying a row pointwise by $T$
+preserves admissibility. Since $X=rW/4$ on residual rows, we obtain
+$TZ=aT^3+\nu L+O(r)$ there. In $J$ all terms involving $q$ alone
+on one side or a quadratic part of $b^2$ alone on one side are
+$O(r)$ on these rows. Expanding the other terms gives
+\[
+ J=C_0T^3T'^3+192(aT^3+\nu L)(aT'^3+\nu L')+O(r) .
+\]
+
+\goodbreak
+For the exact three-pivot elimination in $N$ the cross block is
+$rL u^t+r^2 W w^t+O(h)$ with integral vectors $u,w$.
+Modulo $hr$ the correction changes only the coefficients of
+$LL',L\odot W,WW'$ by $O(r^2),O(r^3),O(r^4)$, respectively.
+Completing the square in $L$ therefore gives, on residual rows,
+\begin{equation}\label{mid:second}
+ r u_1 L_* L_*'+r^2 u_2 WW'+h u_3 T^3T'^3=O(hr),
+\end{equation}
+where $L_*=L+O(r^2)W+O(h/r)T^3$ and
+$\bar u_1=192,\ \bar u_2=72,\ \bar u_3=C_0+192\bar a^2=9$ in $k$.
+Indeed, completing the square adds $O(r^5)=o(r^2)$ to the
+coefficient of $WW'$ and $O(h^2/r)=o(h)$ to that of $T^3T'^3$,
+since $h/r\in\mathfrak m$. We retain these corrections in $u_2,u_3$,
+which change by $O(r^3)$ and $O(h/r)$, respectively. Only the mixed
+correction, of order $O(hr^2)$, is discarded modulo $hr$.
+
+To see independence of $W,T^3$ on residual rows, record the reduced
+readings of $Y$ on $R_1,\ldots,R_5$ as the coefficients of
+$pT^2+q_3T^3+q_4T^4+q_5T^5$. Here $q_3\ne0$ since $\rho(U)$
+is a unit and $U$ reduces to $T^2$ on these rows. The coefficient
+rule computes the nonlinear readings by multiplication of these
+polynomials through degree five. Since $L=TY$ vanishes on the
+residual rows upon reduction, its readings lie in the span of those
+of $T,Y,T^2$. Comparing degrees three through five gives
+$q_4=q_3^2/p,\ q_5=q_3^3/p^2$. In these degrees the determinant for
+$Y-pT^2,W,T^3$ is
+\[
+ 2p q_3q_4-p^2q_5=q_3^3\ne0.
+\]
+Thus there exist residual rows dual to $W,T^3$. On them the last
+two terms of \eqref{mid:second} give a diagonal matrix that remains
+invertible under any $O(hr)$ perturbation, since $h=o(r)$ and
+$r\in\mathfrak m$. The first term has rank at most one, a contradiction.
+
+\subsection{The range at or above the sum}
+
+Now $g\ge d+f$ and $r=1$. The form
+\[
+ H=A XX'+84ZZ'+192LL'-D X\odot W+A WW'
+\]
+is nonsingular on $X,Z,L,W$. The projection of $\rho$ to $X,Z$
+has self-pairing $-192p^2\ne0$ on reduction for the binary form
+$A XX'+84ZZ'$, because its reduced $L,W$ readings are $p,0$.
+
+We prove admissibility of all divided rows through order six.
+At a first failure take the rescaled row as above and eliminate
+$T,Y$ using $R_1,R_2$. The remaining row has zero readings on
+$L,W$ after reduction, as do both pivots. Its reduced projection
+to $X,Z$ is isotropic and orthogonal to the nonisotropic projection
+of $\rho$. The orthogonal line is nonisotropic, so both readings
+vanish. Since $R_2(X)=1$ and $R_2(Z)=O(s)$, and the original
+rescaled row vanished on $T,X$ after reduction, both original
+readings on $Y,Z$ must also vanish. This contradicts the construction.
+
+Work in the finite free algebra with pointwise product
+\[
+ \mathcal A=\mathcal O[T]+s^6\mathcal O^{23}
+ =\Span_{\mathcal O}(1,T,\ldots,T^5)+s^6\mathcal O^{23}.
+\]
+The bounds just proved give $Y,Z\in\mathcal A$. Every integral
+dual row of $\mathcal A$ is admissible, since the lattice contains
+$s^6\mathcal O^{23}$. Thus \eqref{mid:scaled} holds in a full dual
+basis, and the original error in $F$ is $o(h^4)$ in the tensor
+square. All subsequent reductions are in $\mathcal A/\mathfrak m
+\mathcal A$. In particular $1,T,\ldots,T^6$ are independent there,
+as tested by $[0],R_1,\ldots,R_6$, whereas $T^7\in\mathfrak m\mathcal A$.
+
+On rows killing $T,Y$ we have $H=0\bmod h$ since the inverse pivot
+block of $G$ is $O(h)$. On $R_3,R_4$ after this elimination the
+determinant on $L,W$ reduces to $p^3\ne0$. Their reductions span
+a totally isotropic plane equal to its orthogonal complement and
+disjoint from the $X,Z$ coordinate plane. Pairing with them therefore
+gives an invertible system for $X,Z$ on rows killing $T,Y,L,W$.
+Hence modulo $h$ and the linear columns $T,Y$ we can write
+\[
+ X=b_0 L+c_0 W,\qquad Z=u L+v_1 W .
+\]
+
+Choose $\iota^2=-1$ and put $x=(T+\iota Y)/2,\ \tau=T-\iota Y$.
+Then $b=x\tau'+\tau x'$. The determinant of $x^2,x\tau$ on $L,W$
+modulo $T,Y$ equals $(b_0+\iota(c_0+1))/4$ modulo $h$.
+If neither sign of $\iota$ gave a unit, we would have
+$\bar b_0=0,\bar c_0=-1$. Substitution in $H$ would give
+\[
+ 84\bar u^2=-192,\qquad 84\bar u\bar v_1=0,\qquad
+ 84\bar v_1^2=-2(A+D),
+\]
+which are incompatible. Fix a sign giving a unit.
+Thus modulo $x,\tau$ on reduction both $\tau^2$ and $Z$ are
+linear combinations of $x^2,x\tau$. Multiplying the first relation
+by $x,\tau$ shows that the cubic columns modulo lower degrees are
+spanned by $x^3,x^2\tau$. These two are independent there, since
+$T,Y,TY,Y^2,TY^2,Y^3$ have successive nonzero leading readings in
+degrees one through six. In particular the undetermined order-six
+part of $Y$ has no effect on the degree-six reading of a product.
+
+Finally $\mathcal A=\mathcal O[\tau]+s^6\mathcal O^{23}$.
+Indeed $\tau$ modulo $s^6\mathcal O^{23}$ is a polynomial in $T$
+with zero constant and unit linear coefficient, so it can be inverted
+through degree five. The sample values of $\tau/s$ reduce pointwise
+to $\bar t$. Interpolation in $\tau/s$ through degree seventeen
+followed by multiplication of row $j$ by $s^{-j}$ gives the rows
+$[j]_\tau$ of Lemma~\ref{ed:hyperbolic}. They are integral on
+$\mathcal A$ for $j\le6$ by the displayed description of the lattice.
+All hypotheses of that lemma hold, including $23\in h\mathcal O$
+and the required precision in the tensor square. Its contradiction
+excludes this last range, completing the exclusion of $d<f<2d$.

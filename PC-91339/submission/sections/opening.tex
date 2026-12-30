@@ -1,0 +1,149 @@
+\section{The problem and the result}\label{sec:intro}
+
+For a single qubit an exact unitary 3-design replaces averaging over the
+unitary group by a finite average in the identity
+\[
+ \frac{1}{N}\sum_{i=1}^N U_i^{\otimes 3} A (U_i^\dagger)^{\otimes 3}
+  =\int_{\mathrm U(2)} U^{\otimes 3} A (U^\dagger)^{\otimes 3}\,dU
+       \qquad (A\in M_8(\mathbb C)).
+\]
+Here Haar measure has mass one. Scalar phases cancel, so gates are counted
+up to phase. Equal probabilities matter. A decomposition of the cube of
+the four-dimensional quadratic form into 23 sixth powers gives a weighted
+formula \cite{hardin,scott}. Normalizing the linear forms generally changes
+their weights.
+
+Scott's Table~I \cite{scott} gives the bounds 21 and 24 for the equal-weight
+problem. The upper bound is realized by the single-qubit Clifford group
+\cite{zhu}. Numerical results in Table~1 of Elzenaar and Waldron \cite{ew}
+distinguish the weighted and equal-norm sizes 23 and 24. Their Example~5.3
+and the end of Section~6.4 also discuss searches at size 23. An observed
+angle pattern alone does not certify the equal-weight moment equations.
+We use no assumption about those numerical configurations.
+Yu posed the question on Physics Commons \cite{problem} and subsequently
+ruled out sizes 21 and 22 \cite{yu}. Our contribution concerns size 23.
+
+Write $\sigma$ for normalized surface measure on $S^3\subset\mathbb R^4$.
+\begin{theorem}\label{thm:main}
+There do not exist $x_1,\ldots,x_{23}\in S^3$ such that
+\begin{equation}\label{eq:design}
+ \frac1{23}\sum_{i=1}^{23} f(x_i)=\int_{S^3} f\,d\sigma
+ \qquad\text{for every homogeneous polynomial $f$ of degree six.}
+\end{equation}
+The assertion allows repeated points and antipodal pairs.
+\end{theorem}
+\begin{corollary}\label{cor:size}
+Using the size-22 exclusion of Yu \cite[Theorem~3]{yu}, the smallest
+exact equal-weight single-qubit unitary 3-design has 24 gates.
+\end{corollary}
+
+\paragraph{Equivalence.}
+Choose determinant-one representatives. Using the Pauli matrices
+$\sigma_1,\sigma_2,\sigma_3$, write
+$U=x_0 I+i\sum_{j=1}^3 x_j\sigma_j$.
+This identifies $\mathrm{SU}(2)$ with the unit quaternions. Left
+multiplication is orthogonal and transitive, so surface probability
+is Haar measure. The two choices of sign give the same projective gate.
+Taking matrix units for $A$ shows that the twirling identity is
+integration of every product of three matrix entries and three conjugate
+entries. The four entries are a complex basis of the linear forms in
+$x_0,\ldots,x_3$, as are their conjugates on real $x$. These products
+therefore span all sextics. This proves the equivalence in both directions.
+The scalar energy criterion in \cite{problem} follows as well. With
+$M=N^{-1}\sum_i x_i^{\otimes6}$ and $M_0=\int x^{\otimes6}\,d\sigma$,
+rotational invariance gives
+\[
+ \|M-M_0\|^2=N^{-2}\sum_{i,j}(x_i\cdot x_j)^6-5/64 .
+\]
+
+\paragraph{Plan of the proof.}
+The integer 23 has two roles. The complement of cubic evaluation
+has dimension $23-20=3$, while the unaveraged moments vanish after
+reduction at 23 whenever the relevant forms have integral dual pairings.
+These constraints interact even when a family of points has entirely
+coalesced in the residue field. We use them in the following order.
+\begin{enumerate}
+\item In Sections~\ref{sec:kernel}--\ref{sec:reduction} we transport the
+equations to a local field, exclude negative valuations of inner products
+and show that all reduced rays coincide in the nondegenerate quotient.
+\item Sections~\ref{sec:scales}--\ref{sec:upper} study three ordered
+positive exponents $d,f,g$ of a lattice at one sample. We use successive
+coefficient functionals to handle all cases except $f=2d,\ g>2d$.
+\item Sections~\ref{sec:algebra} and~\ref{sec:curves} retain enough
+information at a collision to rule out these last cases. A lower bound
+on the length of an algebra enters before it is known whether one
+parameter suffices. This order is essential.
+\end{enumerate}
+
+\section{Moments, a rank constraint and a local field}\label{sec:kernel}
+
+\subsection{The cubic complement}
+Assume \eqref{eq:design}. Multiplication by powers of the squared norm
+gives exactness also at degrees two and four. Write $q(x)=x\cdot x$,
+and use $q^*$ for the quadratic form on linear functionals induced by
+the inverse Gram matrix. For a linear form $L$ we have
+\begin{equation}\label{eq:mom}
+ \sum_i L(x_i)^{2j}=23c_j q^*(L)^j,\qquad
+ (c_1,c_2,c_3)=(1/4,1/8,5/64),\qquad 1\le j\le3.
+\end{equation}
+Indeed the even moments of a standard normal coordinate are
+$(2j-1)!!$, and the corresponding radial moments in four dimensions
+are $4\cdot6\cdots(2j+2)$. Polarization gives the mixed moment as a sum
+over pairings divided by this same radial moment, with factor 23 for
+the sample sum. In particular the samples span by the second moment.
+
+Let $S_{ij}=x_i\cdot x_j$ and $P_{ij}=K(S_{ij})$ with
+$K(t)=32t^3-12t$. The cubic complement of \cite[Section~2]{yu}
+can be obtained directly. For unit vectors of inner product $t$,
+write $X,Y$ for their scalar products with a random sample. Then
+\[
+ \mathbb E XY=t/4,\qquad
+ \mathbb E X^3Y=\mathbb E XY^3=t/8,\qquad
+ \mathbb E X^3Y^3=(9t+6t^3)/192 .
+\]
+Thus $P^2=23P$ and $\tr P=23\cdot20$. In characteristic zero
+$\rank S=4$ and $\rank(P-23I)=3$.
+
+\subsection{Transfer and rescaling}
+Embed the field generated over $\mathbb Q$ by the finitely many real
+coordinates into $\overline{\mathbb Q}_{23}$. To do so, send a transcendence
+basis to algebraically independent elements of $\mathbb Q_{23}$, choosing
+each one outside a countable algebraic closure of the field generated so
+far. Extend to the finite algebraic part by adjoining roots. The image lies
+in some finite extension of $\mathbb Q_{23}$. The identities and nonzero
+minors survive this embedding. All subsequent extensions may also be
+taken finite. In particular our argument needs no bound on the degrees
+of the initial coordinates.
+
+Write $\mathcal O$ for the valuation ring, $\mathfrak m$ for its maximal
+ideal, $k$ for the residue field and a bar for reduction. We may extend
+the residue field for calculations, in particular to its algebraic
+closure. Normalize $v(\pi)=1$ at a uniformizer and write $e=v(23)$.
+When taking roots later, retain this normalization unless explicitly
+reset. We use $v(0)=+\infty$. For a numerical threshold $a$, $O(a)$
+means valuation at least $a$ and $o(a)$ means strictly greater. For a
+field element such as $h$ in an error term, the threshold is $v(h)$.
+This convention applies entrywise. From Section~\ref{sec:scales} on,
+$O(1)$ and $o(1)$ refer to the field unit, hence to $\mathcal O$
+and $\mathfrak m$, respectively.
+
+Allow the form to be multiplied by $H\ne0$ and each sample separately by
+a nonzero scalar. With $q$ and the dot now referring to the new form,
+put
+\[
+ \mathcal K(x,y)=32(x\cdot y)^3-12q(x)q(y)(x\cdot y).
+\]
+For the resulting representatives $z_i$ we have
+\begin{equation}\label{eq:kernel}
+ \rank\big(\mathcal K(z_i,z_j)-23q(z_i)^3\delta_{ij}\big)_{i,j}\le3 .
+\end{equation}
+Indeed these changes multiply the old matrix by $H^3$ and multiply
+rows and columns by the cubes of the individual scalars. In contrast,
+moment sums always use the original representatives. With the rescaled
+dual form they read
+\begin{equation}\label{eq:scaledmom}
+ \sum_i L(x_i)^{2j}=23c_j H^j q^*(L)^j .
+\end{equation}
+For any list of linear forms integral on the samples, the even mixed
+sums through degree six thus reduce to zero if $H$ times all their dual
+pairings are integral. All pairing denominators here are units at 23.

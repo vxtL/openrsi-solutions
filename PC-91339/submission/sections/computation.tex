@@ -1,0 +1,109 @@
+\section{Exact computation and reproducibility}\label{sec:replay}
+
+To reproduce the finite computations, run \mbox{\texttt{python3 verify.py}}
+from the top-level directory of the supplement. The programs require
+Python 3.9 or later and use only the standard library. The algebraic
+exclusions use polynomials over $\mathbb F_{23}$ and exact operations
+in residue extensions. We describe the main algorithms here so that
+the calculations can be checked independently.
+
+\subsection{Coefficient extraction}
+For a curve $p(T)$ put $g(T,S)=p(T)\cdot p(S)$, and write
+$g_{ij}=[T^iS^j]g$, $n_i=\sum_{a+b=i}g_{ab}$. Use zero for an index
+outside the range. Ordinary convolution gives
+\[
+ K_{ij}=32\sum_{a,b,c,d}g_{ab}g_{cd}g_{i-a-c,j-b-d}
+             -12\sum_{a,b}g_{ab}n_{i-a}n_{j-b}.
+\]
+Keep $0\le i,j\le6$ and replace the current matrix at each pivot
+$r$ by $K_{ij}-K_{ir}K_{rj}/K_{rr}$. The expressions on the right
+always use the matrix before that pivot. In the equality case in
+Section~\ref{sec:upper}, the transverse contribution to $g_{ij}$ is
+$X_iY_j+Y_iX_j$. At $j=3,\ldots,6$, temporarily set the unknown
+$X_j$ to zero and divide the negative of the current $(3,j)$ entry
+by the stated pivot. This gives the four substitutions before computing
+$R,S$.
+
+For Proposition~\ref{prop:monogenic} use two copies of the variables
+$T,U,V$ of weights $1,3,3$. Truncate separately on the left and on the
+right above weight six. With $Y=T^2+U$ and $Z=4V$, take the pure
+$T^0,T^1,T^2$ coefficients as pivots. Apply the functional reading
+both $U,V$ as one and all other monomials as zero to obtain the
+tangent equation $E(V)=0$. Starting at zero, repeat
+$V\gets V-E(V)/10$ seven times. The nonlinear terms in the difference
+increase weight at each iteration. Substituting \eqref{eq:V} in the
+tensor and replacing $TU$ by $5T^5$ gives the displayed four-by-four
+matrix. These operations take place first in a free truncated algebra.
+Any additional relations in $\mathcal B$ preserve the resulting identities.
+
+\subsection{Elimination without division at a possible zero}
+In Section~\ref{sec:curves} start with $g=1+TS$. For each pair
+$2\le i\le j\le6$ in order of increasing $i+j$, use the convolution
+above with all unknown entries zero. Let $l$ be the resulting entry
+in \eqref{eq:L}. Insert $g_{ij}=g_{ji}=(Ht_it_j-l)/84$.
+With $\Delta\ne0$ the minor needed at $(i,j)$ is
+\[
+ Q_{ij}=\Delta G_{ij}-G_{33}G_{2i}G_{2j}-C G_{3i}G_{3j}
+              +G_{23}(G_{2i}G_{3j}+G_{3i}G_{2j}).
+\]
+A Sylvester determinant for degrees $m,n$ is computed with $n$ shifted
+rows of descending coefficients of the first polynomial and $m$ of
+the second. The following recurrence uses no inverses. Initialize
+$D(\varnothing)=1$. For each subset $I$ of column indices, assign
+the first $|I|$ rows to $I$. For each $j\notin I$ add
+\[
+ (-1)^{|\{i\in I:i>j\}|} D(I)\,A_{|I|+1,j}
+ \quad\text{to }D(I\cup\{j\}),
+\]
+where $A$ is the Sylvester matrix and the states are processed in
+increasing cardinality. The value at the full set is the determinant.
+This produces \eqref{eq:gcd} after the indicated exact divisions and a
+univariate Euclidean algorithm. The gcd over each residue extension
+can equally be computed by pseudo-remainders followed by reduction
+modulo $d_0$. Only nonzero leading coefficients in that field then
+scale the remainders.
+
+\newpage
+\paragraph{Direct check of the pivots.}
+For the exceptional values in Section~\ref{sec:curves} use
+\eqref{eq:L} directly. In the final branch $C=1$, $u\ne0$, introduce
+a variable $\ell$ with $u\ell=1$. Solve the $D_{3j}$ equations in turn
+using $(10u)^{-1}=\ell/10$. Substitute into $D_{4j}$ without making
+it monic. After inserting the preceding solutions, the expressions
+for $j=4,5,6$ are
+\[
+\begin{aligned}
+ 7v&-2u^2-4,\\
+ 15w&+11\ell+6u+3u^3,\\
+ 15d&+3+13\ell^2+2u^2+14u^4 .
+\end{aligned}
+\]
+The coefficients of $v,w,d$ agree with the pivots in Section~\ref{sec:curves}.
+
+\subsection{Scope of the checks}
+The file \texttt{CHECKS.md} maps the formulas to scripts. The replay
+checks polynomial identities, resultant factors, selected valuation
+inequalities and the 24-point formula. The passage to the local field,
+the choice of lattices, the precision of the lifted relations and the
+exhaustion of the cases remain mathematical arguments. The scripts
+are not a proof-assistant formalization.
+
+For the size-22 result we separately ran Yu's verifier at the revision
+in \cite{yu}, using Python 3.12 and NumPy. All 59 checks passed,
+and the output matched the reference transcript byte for byte.
+This count includes controls and a floating-point consistency test
+which carries no proof weight. The exclusion relies on the certified
+sign bounds of \cite[Sections~6--7]{yu}. Replaying the program does
+not independently establish the correctness of its interval algorithms.
+The verifier is external to the supplement.
+
+\paragraph{Provenance and review.}
+Huai-Ming Yu posed the question on Physics Commons and gave the
+exclusions at sizes 21 and 22. OpenAI Codex was used extensively
+in deriving the proposed proof, searching for counterexamples,
+implementing and rerunning the exact computations, and preparing
+this manuscript. Two independent AI sessions reviewed each of
+the first two English drafts. All four sessions worked from the
+respective manuscript alone and wrote their own checks. This third
+draft incorporates both rounds of internal review. The manuscript
+has not undergone external peer review.

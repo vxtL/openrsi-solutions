@@ -1,0 +1,267 @@
+\section{The geometry of the reduction}\label{sec:reduction}
+
+Return to the original form over the initial local field with
+uniformizer $\pi$. Choose four samples forming a basis with
+Gram determinant of least valuation among all sample bases. Replacing
+one basis vector by any sample multiplies this determinant by the square
+of the corresponding coordinate. Hence all sample coordinates are
+integral and the chosen basis generates their $\mathcal O$-lattice.
+Its Gram matrix $G$ is integral by Proposition~\ref{den:integral}.
+For every integral coefficient column $L$, \eqref{eq:mom} gives
+$v(L^TG^{-1}L)\ge-e/3$ by the sixth moment. Polarization yields
+\begin{equation}\label{red:inverse}
+ G^{-1}\in O(-e/3)
+\end{equation}
+in any lattice basis.
+
+Reduce the lattice and quotient by the radical of the reduced pairing.
+The sample images $y_i$ span the resulting nondegenerate space of
+dimension $r=\rank\bar S$ and have square one. Every linear form there
+is pairing with a vector, which can be lifted to the lattice. Thus
+\eqref{eq:mom} gives zero sums for all homogeneous forms of degrees
+two, four and six in the quotient, even when $G^{-1}$ has denominators.
+By \eqref{eq:kernel},
+\begin{equation}\label{red:kernel}
+ \rank\bigl(32(y_i\cdot y_j)^3-12(y_i\cdot y_j)\bigr)_{ij}\le3 .
+\end{equation}
+
+\subsection{Evaluation ranks}
+
+Suppose $r\ge2$ and work over the algebraic closure of $k$. Let $Z$
+be the distinct projective points represented by the $y_i$. Write
+$h_j(X)$ for the rank of evaluation of homogeneous forms of degree $j$
+on a finite projective set $X$. Say that $X$ satisfies $C_j$ if no
+such form is nonzero at just one point of $X$. Points of $Z$ have
+representatives unique up to sign among the samples and multiplicities
+between one and twenty-two. The sextic relation therefore has nonzero
+weights at all points, giving $C_6$. The cubic evaluation space is
+totally isotropic for the nondegenerate diagonal pairing with these
+weights. Consequently
+\begin{equation}\label{red:cubicbound}
+ 2h_3(Z)\le |Z|\le23 .
+\end{equation}
+
+The condition $C_j$ implies all lower degree conditions by multiplying
+by a form nonzero at the target. A nonempty $C_j$ set has at least
+$j+2$ points by products of linear separators. For a hyperplane $H$
+and $Y=X\setminus H$, multiplication by an equation of $H$ transfers
+$C_j$ on $X$ to $C_{j-1}$ on $Y$. The same multiplication supplies
+evaluations in the kernel of restriction to $X\cap H$, so
+\begin{equation}\label{red:restriction}
+ h_j(X)\ge h_j(X\cap H)+h_{j-1}(Y).
+\end{equation}
+
+\begin{lemma}\label{lem:plane}
+A noncollinear $C_5$ set in a projective plane has $h_2\ge5$ and
+$h_3\ge7$. A $C_5$ set spanning projective three-space has $h_2\ge6$.
+\end{lemma}
+
+\begin{proof}
+In the plane, if a line contains at least four points, its complement
+has at least six. Equation~\eqref{red:restriction} gives $h_2\ge3+2$
+and $h_3\ge4+3$, since any three distinct points impose independent
+conditions on quadrics. Otherwise any five points admit quadratic
+interpolation. For each target, pair up the other four points so that
+neither joining line passes through the target. This is possible since
+each direction occurs at most twice. Use the product of the two line
+equations. Taking a line through two points leaves at least six outside,
+so $h_3\ge2+5$ as well.
+
+In three-space take a plane through three noncollinear points.
+If these are its only points, the complement still spans. Indeed,
+if it failed to span, a linear form vanishing on the complement and
+nonzero somewhere on the set could be multiplied by a quadratic
+separator on the three points, contradicting $C_5$. Thus $h_2\ge3+4$.
+If the plane contains a fourth point, four noncollinear points impose
+four independent conditions on quadrics. Indeed, for each target some
+pair among the other three has joining line avoiding the target, and
+a second line covers the last point. The complement has at least six
+points, so $h_2\ge4+2$.
+\end{proof}
+
+\subsection{Lines and planes}
+
+On a nondegenerate subspace of dimension $n=2$ or $3$ the homogeneous
+kernel $\mathcal K$ is nondegenerate on the symmetric cube. Indeed,
+relative to the tensor product pairing it is represented by
+$32I-12C^*C$, where $C$ contracts two indices. In an orthonormal basis
+\[
+ (C^*w)_{ijk}=(\delta_{ij}w_k+\delta_{jk}w_i+\delta_{ki}w_j)/3,
+ \qquad CC^*=(n+2)I/3 .
+\]
+Thus the eigenvalues on $\ker C$ and $\operatorname{im}C^*$ are $32$
+and $32-4(n+2)$, both nonzero. Four points on a nondegenerate line
+would give a basis of the symmetric cube by binary cubic interpolation,
+contradicting \eqref{red:kernel}.
+
+Suppose four points lie on a degenerate line. Since the line contains
+a unit vector, choose signs to represent them by $a+t_j N$ with $q(a)=1$,
+$a\cdot N=q(N)=0$, $N\ne0$, and distinct $t_j$. Sign changes preserve
+the kernel rank. In the nondegenerate quotient of the matrix in
+\eqref{red:kernel}, the four corresponding vectors have all mutual
+pairings equal to $20$, including their squares. Differences from the
+first span a totally isotropic subspace of dimension at most one.
+Hence the three differences of full kernel rows have rank at most one.
+For a column $y$ put $g=a\cdot y$, $n=N\cdot y$. The nonconstant
+coefficients of $32(g+tn)^3-12(g+tn)$ are
+\[
+ ((96g^2-12)n,\ 96gn^2,\ 32n^3).
+\]
+Four evaluations followed by subtraction of the first induce an
+isomorphism on these coefficient triples. Thus all triples lie on
+a common one-dimensional subspace. When $n\ne0$, dividing by the last coordinate shows
+that $3g/n$ and $3(g/n)^2-3/(8n^2)$ are constant, hence so is $n^2$.
+Some $n$ is nonzero by spanning, and the four on the line are zero.
+This contradicts $\sum_i(N\cdot y_i)^2=0$.
+
+There are therefore no four collinear points. Since $|Z|\ge8$,
+$r=2$ is impossible. If $r=3$, Lemma~\ref{lem:plane} gives $h_3\ge7$.
+The dimension of the symmetric cube is ten, so \eqref{den:rank} gives
+kernel rank at least $2h_3-10\ge4$, again impossible.
+
+Suppose $r=4$. For a plane $H$ through three noncollinear points,
+write $X=Z\cap H$, $Y=Z\setminus H$. The latter is a nonempty $C_5$
+set. On any subset of at most six points cubics separate each point.
+Indeed order the other points by direction from the target, equal
+directions consecutively. Pair positions $i,i+3$ for $1\le i\le3$
+when present, retaining singletons. Each group lies in a plane avoiding
+the target since each direction occurs at most twice.
+
+If $|X|\ge6$, \eqref{red:cubicbound} and \eqref{red:restriction}
+give $h_2(Y)\le5$, so $Y$ lies in another plane by
+Lemma~\ref{lem:plane}. Outside the intersection line, each plane's
+part of $Z$ is a nonempty $C_5$ set of at least seven points and hence
+noncollinear. The same lemma gives $h_3(Z)\ge7+5$, impossible.
+Thus every plane contains at most five points. Cut $Y$ by a plane
+through three noncollinear points. The complement is a nonempty $C_4$
+set with at least six points, hence spans three-space. It follows that
+$h_2(Y)\ge3+4$, so $h_3(X)\le4$ and $|X|\le4$.
+If $|X|=4$, quadratic separation on $X$ gives
+$h_2(Z)\ge4+h_1(Y)=8$, while $h_2(Y)\le11-4=7$. A quadric vanishing
+on $Y$ but nonzero somewhere on $X$ could be multiplied by a quartic
+separator on $X$, contradicting $C_6$. Every four points of $Z$ are
+therefore linearly independent.
+
+\subsection{Forcing a twisted cubic}
+
+Let $I_j$ be the space of forms of degree $j$ vanishing on $Z$.
+Deleting any three points preserves $h_j$ for $j\le4$. A drop would
+give a form supported on a nonempty subset of the deleted points,
+and multiplication by a quadratic separator would violate $C_6$.
+Applying \eqref{red:restriction} to the plane through them gives
+\[
+ h_{j+1}(Z)\ge3+h_j(Z)\quad(1\le j\le4).
+\]
+Thus $7\le h_2(Z)\le8$, $10\le h_3(Z)\le11$, and $|Z|\ge20$ by
+\eqref{red:cubicbound}. Every nonzero quadric in $I_2$ is irreducible,
+since two planes cover at most six points.
+
+Suppose $h_2=8$. Then $h_3=11$, $h_4\ge14$. A basis $P,Q$ of $I_2$
+consists of coprime quadrics, so their linear multiples span dimension
+eight. Choose $C\in I_3$ outside $(P,Q)$ since $\dim I_3=9$.
+In degree four the ideal has dimension $10+10-1=19$, since the only
+overlap consists of scalar multiples of $PQ$. As $\dim I_4\le21$,
+at least two independent linear forms $l_1,l_2$ satisfy
+$l_i C=A_i P+B_i Q$ for quadrics $A_i,B_i$. Eliminating $C$ gives
+\[
+ l_2 A_1-l_1 A_2=U Q,\qquad l_2 B_1-l_1 B_2=-U P
+\]
+for a linear form $U$. If $U=0$, then $l_1$ divides $A_1,B_1$,
+impossible since $C\notin(P,Q)$. If $U\ne0$ belongs to
+$\Span(l_1,l_2)$, change the basis of the two relations so that the
+first linear form is $U$. The right sides acquire the same nonzero
+determinant factor, giving the same divisibility contradiction.
+Hence $U$ is nonzero on the line $l_1=l_2=0$ as a polynomial, and
+both $P,Q$ vanish there.
+
+Write $P=l_1a+l_2b$, $Q=l_1c+l_2d$ with linear coefficients.
+Then $T=ad-bc$ vanishes on all points of $Z$ off this line.
+At most two lie on the line, so $C_6$ forces $T\in I_2$.
+Adding multiples of $(l_2,-l_1)$ to the first and second rows of
+the coefficient matrix preserves $P,Q$ and adds arbitrary constant
+multiples of $Q,-P$ to $T$. We can thus arrange $ad=bc$ identically.
+Irreducibility of $P$ forces $a,b$ independent, so $(c,d)$ is a
+constant multiple of $(a,b)$, a contradiction.
+
+Now $h_2=7$. For a basis $Q_1,Q_2,Q_3$ of $I_2$, the twelve linear
+multiples in a coordinate basis lie in $I_3$ of dimension at most ten.
+Choose two independent relations $\sum L_iQ_i=\sum M_iQ_i=0$ with
+linear coefficients. The three coefficients of any nonzero relation
+are independent, since otherwise changing the basis of $I_2$ gives
+a linear relation involving at most two coprime quadrics.
+Thus for every $[s:t]$ the three equations $sL_i+tM_i=0$ give a
+unique point in three-space. Its coordinates are the four signed
+maximal minors of their coefficient matrix, binary cubics without
+a common projective zero.
+
+This parametrization contains $Z$. Indeed $L\times M\ne0$, since
+proportionality over the rational function field and coprimality of
+$L_1,L_2$ would give constant proportionality. The cross product is
+proportional over that field to $(Q_1,Q_2,Q_3)$. Coprimality removes
+any denominator, and equality of degrees makes the factor constant.
+At each point of $Z$ the two rows are therefore dependent, giving
+the required parameter. Since $Z$ spans, the four binary cubics are
+independent. After a coordinate change they are $s^3,s^2t,st^2,t^3$.
+
+\subsection{The kernel on a twisted cubic}
+
+In these coordinates put $x(t)=(1,t,t^2,t^3)^T$, with the pairing
+transformed accordingly. Write
+\[
+ g(t,s)=x(t)\cdot x(s),\qquad q(t)=g(t,t),\qquad
+ R(t,s)=32g(t,s)^3-12q(t)q(s)g(t,s).
+\]
+Homogenize $R$ in each variable to degree nine. Ten distinct parameters
+give invertible binary degree-nine evaluation matrices, including
+a possible point at infinity. Rescaling representatives multiplies
+rows and columns by nonzero cubes. Thus \eqref{red:kernel} forces the
+coefficient matrix of $R$ to have rank at most three.
+
+The binary sextic $q$ takes nonzero values at sample points.
+Move any root to zero by a parameter change, which acts by an invertible
+basis change on the cubics. Now $g(0,0)=0$, while $g(t,0)$ is nonzero
+by nondegeneracy. Let its lowest term be $at^j$, $1\le j\le3$.
+If $g$ has no term of total degree below $j$, its degree-$j$ part is
+$G=a(t^j+s^j)+B$, with $B=0,bts,bts(t+s)$ for $j=1,2,3$ respectively.
+The terms of $R$ below degree $3j$ vanish and its degree-$3j$ part is
+\[
+ 32G^3-12G(t,t)G(s,s)G(t,s).
+\]
+The two pure powers have coefficient $32a^3$. When $B=0$, the terms
+$t^{2j}s^j$ and $t^js^{2j}$ have coefficient $48a^3$. Otherwise
+$t^{3j-1}s$ and its transpose have coefficient $96a^2b$.
+These four nonzero entries on one anti-diagonal give an invertible
+triangular minor after reversing columns.
+
+The only other possibility is $j=3$ with nonzero coefficient $b$ of
+$ts$ in $g$. Give $t,s$ weights two and one. The lowest part of $g$
+is $as^3+bts$, and $q(t)$ starts with $bt^2$. The lowest part of $R$
+is therefore
+\[
+ 32a^3s^9+96a^2bts^7+84ab^2t^2s^5+20b^3t^3s^3 .
+\]
+Rows of $t$-degrees zero through three have distinct lowest $s$-degrees
+$9,7,5,3$ and are independent. Both cases contradict rank at most three,
+excluding $r=4$ without any restriction on root multiplicities.
+
+\subsection{Coordinates at an anchor}
+
+The diagonal of $\bar S$ is one, so we have proved $\rank\bar S=1$.
+Take any sample as first basis vector and split off its orthogonal
+complement in the lattice, using its unit square. Diagonalize the
+complement integrally. At each step polarization supplies a primitive
+vector whose square attains the least valuation of a pairing in the
+remaining lattice. Its square divides all pairings there, so orthogonal
+elimination is integral. Absorb unit factors by square roots in an
+unramified extension. Rank one and \eqref{red:inverse} give the form
+\begin{equation}\label{red:diagonal}
+ \diag(1,\pi^d,\pi^f,\pi^g),\qquad 0<d\le f\le g\le e/3 .
+\end{equation}
+Every first coordinate reduces to $\pm1$. Change signs so they all
+reduce to one, and write the original signed samples as
+$\lambda_i(1,t_i,y_i,z_i)$ with $\bar\lambda_i=1$. The anchor is first,
+with $\lambda_1=1$ and $t_1=y_1=z_1=0$. The four columns $1,t,y,z$
+remain independent after reduction since the samples generate the
+lattice and the row scalings are units. We use these normalized rows
+in the homogeneous kernel and retain the factors $\lambda_i$ in
+moment identities.

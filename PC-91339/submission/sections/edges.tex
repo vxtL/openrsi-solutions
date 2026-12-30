@@ -1,0 +1,381 @@
+\section{The first scale and the boundary cases}\label{sec:edges}
+
+We work in a finite free commutative $\mathcal O$-algebra $\mathcal A$
+of columns, initially $\mathcal O^{23}$ with pointwise multiplication.
+Write $B=hb+h^2P$, where $0\ne h\in\mathfrak m$ and
+$b,P\in\mathcal A\otimes_{\mathcal O}\mathcal A$. Multiplication
+in $\mathcal A$ gives their diagonal restrictions $q,N$, so $T=hq+h^2N$.
+
+Two bounds justify truncation. On each side the test rows, even
+after rescaling, must take integral values on the monomials in the
+full series. The terms of degree at least five in $h$ then contribute
+$O(h^5)$. We also require the original error in \eqref{eq:F} to be
+$o(h^4)$ on the same rows. To collect the coefficients, set
+\begin{align*}
+ E&=96b^2-Dqq',\\
+ I&=192bP-D(qN'+Nq')+32b^3-(96/7)bqq',\\
+ M&=96P^2-DNN'+96b^2P-(96/7)\big(Pqq'+b(qN'+Nq')\big).
+\end{align*}
+Expanding the two denominator factors in \eqref{eq:F} gives
+\begin{equation}\label{ed:expansion}
+\begin{aligned}
+ F&=84hb+h^2H+h^3J+h^4W+o(h^4),\\
+ H&=84P+E,\qquad J=I+E(q+q')/7,\\
+ W&=M+I(q+q')/7+
+ E\big((N+N')/7+(q^2+qq'+q'^2)/49\big).
+\end{aligned}
+\end{equation}
+We use congruences in $\mathcal O/(h)$, which may contain nonzero nilpotents.
+
+\subsection{A fourth-order calculation in hyperbolic coordinates}
+
+To allow the change of lattice in Section~\ref{sec:middle}, we test
+columns by the full $\mathcal O$-dual of $\mathcal A$. We measure
+orders in $\mathcal A$ and its tensor square and take ranks over the
+fraction field. Working modulo independent columns means testing
+with rows that annihilate them exactly, on both sides for kernels.
+Independence after reduction gives integral dual rows.
+
+\begin{lemma}\label{ed:hyperbolic}
+Suppose $23\in h\mathcal O$ and $x,\tau,Z\in\mathcal A$ satisfy the
+following conditions.
+\begin{enumerate}
+\item The reductions of $x,\tau,x^2,x\tau,x^3,x^2\tau$ are independent.
+\item For $1\le j\le6$ there are integral rows $[j]_\tau$ extracting
+the coefficient of $\tau^j$ on $1,\tau,\ldots,\tau^{17}$.
+\end{enumerate}
+Then \eqref{ed:expansion} with $b=x\tau'+\tau x'$ and $P=ZZ'$
+cannot have rank at most two.
+\end{lemma}
+
+\begin{proof}
+Suppose the rank bound holds. Here $q=2x\tau$ and
+\[
+ H=96(x^2\tau'^2+\tau^2x'^2)+(576/5)(x\tau)(x'\tau')+84ZZ'.
+\]
+Take two rows dual to $\tau,x$. Their block is $84h$ times the
+exchange matrix plus $O(h^2)$. The cross block with rows annihilating
+$\tau,x$ is $O(h^2)$, so on these latter rows $H=0\bmod h$ by the
+vanishing Schur complement.
+
+Write $B_H$ for the nonsingular bilinear form of $H$ in the ordered
+coordinates $x^2,x\tau,\tau^2,Z$. Among the rows annihilating
+$\tau,x$, choose two dual to $x^2,x\tau$, and denote their vectors
+of four readings by $v_1,v_2$. Consider the map
+\[
+ z\longmapsto\big(z_1,z_2,B_H(z,v_1),B_H(z,v_2)\big).
+\]
+Over $k$, the vectors $\bar v_1,\bar v_2$ span a totally isotropic
+plane, which equals its orthogonal complement. A vector in the kernel
+of the reduced map therefore lies in this plane. Its first two
+coordinates force it to be zero. The determinant is a unit, so the
+map remains invertible over $\mathcal O/(h)$ even when this ring
+has nilpotents. For a row killing $\tau,x,x^2,x\tau$, the four
+outputs vanish modulo $h$. Thus its readings on $\tau^2,Z$ lie in
+$h\mathcal O$. For linear forms $P_1,Q_1$ in $x,\tau$ we obtain
+\begin{equation}\label{ed:relations}
+ \tau^2=a x^2+b_1x\tau+P_1,\qquad
+ Z=c x^2+D_1x\tau+Q_1\pmod{h\mathcal A}.
+\end{equation}
+Substituting in $H$ modulo the linear columns gives
+\[
+ a=-7c^2/16,\qquad b_1=-7cD_1/8,\qquad D_1^2=-48/35\pmod h .
+\]
+
+On rows killing the four columns $\tau,x,x^2,x\tau$, the $h^2H$
+term is $O(h^4)$ and the cross block with the two initial rows is
+$O(h^3)$. The Schur correction is $O(h^5)$, so $J=0\bmod h$ there.
+Terms with $q$ or a quadratic column alone on one side vanish, leaving
+\[
+ 32b^3-(96/7)bqq'+192bZZ'.
+\]
+Modulo lower degrees the cubic columns have basis $x^3,x^2\tau$,
+by \eqref{ed:relations} and the independence hypothesis. We can
+therefore set $x=x'=1$ in the homogeneous cubic terms and reduce by
+$\tau^2=a+b_1\tau$ and its primed counterpart. The coefficient of
+$\tau$ alone gives
+\[
+ 0=128a+32b_1^2-(384/7)a+
+ 192(c^2+b_1cD_1+aD_1^2)=12c^2\pmod h .
+\]
+Indeed the substitutions for $a,b_1,D_1^2$ give $472c^2$,
+and $472-12=20\cdot23\in h\mathcal O$. Thus $2v(c)\ge v(h)>0$,
+so $3v(c)>v(h)$. We retain the terms in $c$ and $c^2$ below,
+since $v(c)$ may be smaller than $v(h)$.
+
+Now $\bar\tau^2=\bar P_1$,
+and the coefficient of $x$ in $P_1$ is a unit by independence of
+$\bar\tau,\bar\tau^2$. Thus $\bar x$ is quadratic in $\bar\tau$.
+Dividing $x,Z$ by a unit lifting its leading coefficient and multiplying
+$h$ by that unit preserves $B$. This normalizes the leading coefficients
+of $\bar x,\bar Z$ to $1,\bar D_1$.
+
+Lift $D_1$ with $D_1^2=-48/35$ exactly, using the unit derivative.
+Choose lifts of $c,P_1,Q_1$, define $a,b_1$ by the exact formulas
+above, and add $hU,hV$ to the respective right sides of
+\eqref{ed:relations} to get equalities with $U,V\in\mathcal A$.
+On rows annihilating $\tau,x$, divide the Schur complement by $h^3$
+and reduce. The pure $x^2,x\tau$ terms of $H$ cancel identically,
+and its contribution becomes
+\[
+ 96(x^2U'+Ux'^2)+84(ZV'+VZ').
+\]
+The other contributions are $J$ and the negative of a correction
+formed from two copies of $H$ and the inverse leading block.
+The correction has degree at most four on each side in $\bar\tau$.
+In this reduced equation we work modulo $\bar\tau,\bar\tau^2$.
+The rows $[j]_\tau$ for $j\ge3$ descend to this quotient after
+reduction, since any needed adjustment using the two dual rows
+vanishes on reduction.
+
+Give $\tau,x,Z$ weights $1,2,3$. The total weights of $H,J,W$ are
+$6,9,12$. Applying $[4]_\tau$ on one side shows that $\bar U$ is a
+polynomial of degree at most five, since $[4]_\tau\bar x^2=1$ and
+$[4]_\tau\bar Z=0$. Applying $[3]_\tau$ then bounds $\deg\bar V$ by
+six. These are identities in the full reduced algebra, since all
+dual rows were available on the other side. In bidegrees $(4,5)$
+and $(3,6)$ the two summands of $J$ in \eqref{ed:expansion} give
+respectively $19+11=7$ and $20+4=1$ in $k$, on setting
+$x=\tau^2,\ Z=D_1\tau^3$. Consequently
+\[
+ 96[5]_\tau\bar U=-7,\qquad 84\bar D_1[6]_\tau\bar V=-1.
+\]
+Solving \eqref{ed:relations} with the added remainders now gives
+\begin{align*}
+ x&=X_2(\tau)+c X_3(\tau)+h X_5(\tau)+o(h),\\
+ Z&=Z_3(\tau)+c Z_4(\tau)+h Z_6(\tau)+o(h),
+\end{align*}
+with subscripts bounding degrees and coefficients integral. Indeed,
+isolate $x$ using its unit coefficient in $P_1$ and substitute twice
+in $b_1x\tau$. The terms in $a,b_1^2$ have degree at most four
+and are $O(h)$, while three factors of $c$ give $o(h)$. In $cx^2$
+the term of order $c^2$ has degree at most five. Thus
+\[
+ [5]_\tau\bar X_5=-[5]_\tau\bar U=19,\qquad
+ [6]_\tau\bar Z_6/\bar D_1=19+[6]_\tau\bar V/\bar D_1=1 .
+\]
+
+To see the row adjustment explicitly, consider the special case
+$x=\tau^2+h\alpha\tau^5$, $Z=D_1(\tau^3+h\beta\tau^6)$ with
+$\alpha,\beta\in\mathcal O$. Write $r_j=[j]_\tau$ and
+$r_5^*=r_5-h\alpha r_2$. Then $r_5^*,r_6,r_4,r_3$ annihilate
+$\tau,x$ exactly. Their cross entries with the pivots are $O(h^3)$
+for the first two rows and $O(h^2)$ for the last two, since
+$r_5^*,r_6$ kill the columns of $H$ modulo $h$. The Schur corrections
+for $(r_4,r_5^*)$ and $(r_3,r_6)$ are $O(h^4)$. Dividing by
+$h^3$ and reducing gives the respective equations
+\[
+ 7-96\bar\alpha=0,\qquad
+ 1+84\bar D_1^2(\bar\beta-\bar\alpha)=0.
+\]
+The term $-96\bar\alpha$ comes from $r_5^*(\tau^2)=-h\alpha$.
+These equations recover $\bar\alpha=19$ and $\bar\beta=1$.
+
+Returning to the general case, put $\mu=[6]_\tau$. We have $\mu(x)=o(h)$ and
+$\mu(x^2),\mu(x\tau),\mu(Z)=O(h)$. The cross entries with the
+rows dual to $\tau,x$ are respectively $o(h^2),O(h^3)$.
+The inverse block has diagonal $O(1)$ and off-diagonal $O(h^{-1})$,
+so $F(\mu,\mu)=o(h^4)$. On the other hand $\mu(\tau)=\mu(\tau^2)=0$.
+Thus $H$ uses only the order-$h$ readings of $x\tau,Z$ in this
+pairing. The two readings of order six select total degree twelve.
+In $J$ the initial degree is at most nine. A factor of $c$ increases
+this bound by at most one. The $c^2$ terms in $x,Z$ have degrees
+at most four and five respectively, so even two factors of $c$ give
+total degree at most eleven. Terms divisible by $c^3$ are $o(h)$.
+Only one order-$h$ correction of maximal degree can contribute to $J$
+at the required precision. In $W$ only the initial leading terms
+contribute. All powers used lie in the interpolation range. Substituting
+\[
+ x=\tau^2+19h\tau^5,\qquad Z=D_1(\tau^3+h\tau^6)
+\]
+into \eqref{ed:expansion}, the contributions to
+$[h^4\tau^6\tau'^6]F$ from $h^2H,h^3J,h^4W$ are $3,18,6+18+11$,
+respectively, using $D_1^2=19$ in $k$. Their sum is $10\ne0$,
+contradicting the required order.
+\end{proof}
+
+\subsection{Equal smallest exponents}
+
+Suppose $f=d$ and put $h=\pi^d$. Use integral hyperbolic coordinates
+in the first plane, so that
+$B=hb+\pi^gzz'$ with $b=xy'+yx'$ and $q=2xy$.
+Since $3d<e$, the sixth moments involving only the anchor coordinate
+and this plane vanish on reduction. The original anchor coefficients
+have sixth powers reducing to one. The distinct positions
+$(1,\bar x,\bar y)$ thus satisfy $C_6$ and span the plane.
+Lemma~\ref{lem:plane} gives $h_2\ge5,\ h_3\ge7$.
+
+Take dual rows to $x,y$. Their block is $h$ times an invertible
+integral matrix and the cross block is $O(h^2)$. After
+annihilating $x,y$ the coefficient at order $h^2$ therefore vanishes
+on reduction. Since the columns vanish at the anchor, adjoining
+the constant column to the ones annihilated gives the same relations.
+If $g>2d$, the coefficient is $96b^2-Dqq'$, nonsingular on
+$x^2,xy,y^2$, with outer cross coefficient $96$ and middle diagonal
+$576/5$. The rank of these three columns modulo lower degrees is at
+least two, impossible for a totally isotropic subspace of dimension
+at least two in a nonsingular ternary space. Hence $g=2d$.
+Adding $84zz'$ gives a nonsingular four-dimensional form $H$.
+The readings of $x^2,xy,y^2,z$ by rows annihilating $x,y$ span
+a totally isotropic subspace on reduction, of dimension at most two.
+The three quadratics already attain this bound. Thus the four
+evaluation columns have rank exactly two modulo the linear columns.
+It follows that $h_2=5$, the points lie on a unique conic up to
+scalar, and $\bar z$ agrees modulo linear terms with a homogeneous
+quadratic $z_2(x,y)$. Denote the top part of the conic by $Q$.
+
+On rows annihilating $x,y$ we have $H=0\bmod h$ by the same Schur
+estimate. Choose two residual rows independent on two quadratic
+columns and eliminate those columns exactly. As in the four-coordinate
+argument of Lemma~\ref{ed:hyperbolic}, the remaining rows read all
+of $x^2,xy,y^2,z$ to order $O(h)$. The $h^2H$ pairing on them is
+$O(h^4)$ and the initial Schur correction is $O(h^5)$. Thus modulo
+lower degrees the reduced cubic pairing vanishes and equals
+\[
+ 32b^3-(96/7)bqq'+192b z_2z_2'.
+\]
+Indeed every omitted term of $J$ has a quadratic or lower column on
+at least one side. The conic times the three homogeneous coordinates
+gives three independent relations in degree three. Since $h_3\ge7$,
+these exhaust the relations. The homogeneous binary cubics modulo
+lower degrees therefore have precisely the relations $Qx,Qy$.
+
+Evaluation at any projective root of $Q$ over an algebraic closure
+descends to both the quadratic and the cubic quotients. If the root
+$a$ is nonisotropic, normalize $q(a)=1$. The two self-pairings imply
+\[
+ z_2(a)^2=-32/35,\qquad 0=C_0-192\cdot32/35=9\quad\text{in }k,
+\]
+a contradiction. At each isotropic root $z_2$ vanishes. Two distinct
+such roots would have nonzero mutual pairing $96b(a,a')^2$ in
+degree two. Hence after interchanging coordinates and rescaling $Q$
+we have $Q=y^2$.
+
+The conic passes through the anchor and has equation
+$y^2=a x+b_0y$ over $k$. If $a=0$, spanning requires a nonzero
+value of $y$ with multiplicity between one and twenty-two, contradicting
+the moment with five anchor factors and one $y$. Thus $a\ne0$.
+Writing $\tau=y$, we obtain over $k$
+\[
+ x=a_2\tau^2+a_1\tau,\qquad z=c_1x\tau+u x+v_1\tau,\qquad
+ a_2\ne0,\quad c_1^2=-48/35.
+\]
+Here $z_2(1,0)=0$ removes $x^2$, and the $x\tau$ diagonal of
+$H$ determines $c_1^2$.
+
+Every sixth moment with at least one factor other than $z$ vanishes
+on reduction, since its three inverse pairings have total pole order
+strictly below $6d\le e$. The degrees $0,1,2,3$ in six factors with
+at most five threes give every integer through seventeen. Comparing
+successive leading coefficients gives $\sum_i\bar\tau_i^j=0$ for
+$0\le j\le17$, also for $j=18$ if $e>6d$. Since $\bar\tau$ is
+nonconstant, the count in the proof of Lemma~\ref{lem:lowerbound}
+gives at least 19 distinct values, or at least 20 if $e>6d$.
+Consequently Lemma~\ref{ed:hyperbolic}
+applies with $\mathcal A=\mathcal O^{23}$ and $Z=z$.
+Indeed the six indicated columns have distinct leading degrees one
+through six, and the interpolation rows exist. This excludes $f=d$.
+
+\subsection{Two exponents equal to twice the first}
+
+Suppose $f=g=2d$. In \eqref{ed:expansion} take $h=\pi^d$,
+$b=tt'$, $P=yy'+zz'$ and $N=y^2+z^2$. Then
+\begin{align*}
+ H&=84P+A t^2t'^2,\\
+ J&=192tt'P+C_0t^3t'^3-D(t^2N'+Nt'^2)
+       +(A/7)(t^2+t'^2)t^2t'^2 .
+\end{align*}
+After pivoting on $t$, the Schur complement has rank at most one
+and equals $h^2H+O(h^3)$ on rows killing $t$. Hence the minors of
+order two of $H$ vanish modulo $h$. On two such rows dual to $y,z$,
+write $w=(w_1,w_2)^t$ for the readings of $t^2$. The determinant
+of $84I+Aww^t$ gives $84+A w^tw=0\bmod h$.
+Its image modulo $h$ is the line perpendicular to $w$, since
+$w^tw$ is a unit. For a row annihilating $t,y,z$ the cross vector
+is proportional to $w$ and must belong to this image by the minors
+and a unit pivot. Its $t^2$ reading is therefore zero modulo $h$.
+Thus $t^2=w_1y+w_2z$ modulo $t$ and $h$. Taking the first axis
+along $w/\sqrt{w^tw}$ in an integral orthonormal basis gives
+\begin{equation}\label{ed:double}
+ y=ct^2+b_0 t+hU,\qquad c^2=-A/84\bmod h,\qquad \bar c^2=5 ,
+\end{equation}
+with $U$ integral and $t,t^2,z$ independent after reduction.
+
+Choose rows $\tau_0,\zeta$ dual to $t,z$ killing $t^2$.
+Their block has leading diagonal $84h,84h^2$ and off-diagonal
+$O(h^3)$. For rows killing $t,t^2,z$ the $H$ pairing is $O(h^2)$
+and the cross entries of $H$ with the two pivots are $O(h)$.
+The Schur correction in $F$ is $O(h^4)$, so $J$ vanishes modulo
+$h$ there. By \eqref{ed:double} this says
+\[
+ (C_0+192c^2)t^3t'^3+192(tz)(t'z')=0\pmod h .
+\]
+The residual $t^3$ is nonzero on reduction. Otherwise $\bar z$
+would be a cubic with nonzero leading coefficient, and the equation
+would place $\overline{tz}$ in the span of $\bar t,\bar t^2,\bar z$,
+impossible at eight distinct parameters. Take a residual row reading
+$t^3$ as one. Its self-pairing and its pairings with every residual row
+give
+\[
+ tz=a t^3+b_2t^2+b_1t+\sigma z+O(h),\qquad
+ \bar a^2=-9/192=19 .
+\]
+
+Away from $\bar t=\bar\sigma$, $\bar z$ is a polynomial with leading
+term $\bar a\bar t^2$ plus a possible simple pole. On seven distinct
+parameters there, let $\bar\mu$ extract the quartic coefficient on
+\[
+ 1,\ t,\ t^2,\ t^3,\ t^4,\ (t-\bar\sigma)^{-1},\ (t-\bar\sigma)^{-2}.
+\]
+Multiplication by $(t-\bar\sigma)^2$ reduces this to polynomial
+interpolation through degree six. To obtain an exact annihilator of
+$M_0=(t,t^2,z,t^3)$, take any integral lift $\mu_0$ and choose four
+indices $I$ giving a unit minor $(M_0)_I$ among all samples. Subtract
+$(\mu_0M_0)(M_0)_I^{-1}$ from the weights on $I$. Since
+$\bar\mu\bar M_0=0$, these corrections belong to $\mathfrak m$
+even if $I$ meets the original seven indices.
+The resulting $\mu$ satisfies
+\[
+ \mu(y)=h\mu(U),\qquad \mu(ty),\mu(tz)=O(h),\qquad
+ \overline{\mu(N)}=\bar c^2+\bar a^2=1 .
+\]
+Thus $\bar\mu$ applied to one side of $J$ gives $j t'^2$ with
+$j=-D+A/7=-1$ in $k$. The cross entries of $F$ with
+$\tau_0,\zeta$ are $O(h^3),o(h^3)$, respectively, using
+$\zeta(y)=O(h)$ and $\zeta(t^2)=0$. A row $\nu$ dual to $t^2$
+and killing $t,z$ has cross entries $O(h^2),O(h^3)$.
+The Schur corrections for $(\mu,\nu)$ and $(\mu,\mu)$ are therefore
+$O(h^4)$ and $o(h^4)$, respectively. Since $J(\mu,\mu)=O(h^2)$
+by the displayed formula for $J$, division by $h^3$ and $h^4$
+in the two pairings gives
+\[
+ 0=84\bar c\,\overline{\mu(U)}+j,\qquad
+ 0=84\overline{\mu(U)}^2+\overline{W(\mu,\mu)} .
+\]
+
+With weights $1,2,2$ on $t,y,z$, $W$ has total weight eight.
+Its terms involving two of $P,N,N'$ are precisely $96P^2-DNN'$,
+since two such factors consume the entire fourth order in $h$ in
+the numerator. All other terms contain at most one such factor.
+Thus each side has at most two transverse factors and poles of
+order at most two. A side of weight below four is killed by $\bar\mu$,
+so only weight four on each side contributes. We may use just the
+leading terms $y=\bar c t^2,z=\bar a t^2$, whence $P=t^2t'^2,N=t^4$.
+The three summands of $W$ in \eqref{ed:expansion} give
+$4+7+21=9$ in bidegree $(4,4)$ over $k$. The two equations now give
+$0=j^2/(84\cdot5)+9=13$ in $k$, a contradiction.
+
+\subsection{An upper bound on the second exponent}
+
+If $f\ge3d$, write $B=htt'+h^3P$ with $h=\pi^d$ and
+$P=\pi^{f-3d}yy'+\pi^{g-3d}zz'$. Then \eqref{eq:F} gives
+\[
+ F=84htt'+Ah^2t^2t'^2+
+ h^3\big(84P+C_0t^3t'^3+(A/7)(t^4t'^2+t^2t'^4)\big)+O(h^4).
+\]
+Rows dual to $t,t^2$ give leading pivots $84h,Ah^2$ and cross
+entries $O(h^3)$ with rows annihilating these columns. The Schur
+correction there is $O(h^4)$, whence $84P+C_0t^3t'^3=0\bmod h$
+modulo $t,t^2$. If $f>3d$, then $\bar P=0$, contradicting the
+independence of $\bar t^3$ modulo the two columns and $\bar C_0\ne0$.
+Thus $d<f\le3d$ and $(f,g)\ne(2d,2d)$.
