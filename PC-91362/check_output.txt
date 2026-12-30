@@ -1,0 +1,11 @@
+Exhaustive search modulo 41
+rank 15 count 4147602
+prefix counts 4 38 1659 92868 9616770 4147602
+covered 24883200000 bad 0
+Independent replay modulo 31
+sum fixed 2986273440000 orbit count 4147602
+verified 4147602 distinct minima at rank 15 mod 31
+Second rank calculation modulo 11
+rank 15 count 4147602
+prefix counts 4 38 1659 92868 9616770 4147602
+covered 24883200000 bad 0
