@@ -1,0 +1,12 @@
+All 1024 words passed. SHA-256 of compact JSON rows 1e04ab3649c9becdf98306d25b3802d594270c2409f5906071a1525747e9b5a9
+Largest powered ratio (nonstraight), rounded for display ENEENEENEN 0.9896677206899599
+ENENENENEN (9, 0) 18792498599153676294715729416954093980670841300479/267762381448869237460266494079795200000000000000000
+ENEENEENEN (7, 4) 1041777211390976870958961091880482250170619291969/10298553132648816825394865156915200000000000000000
+Two stricter candidate penalties rejected.
+order comparison passed 2 4
+order comparison passed 3 8
+order comparison passed 4 16
+order comparison passed 5 32
+order comparison passed 6 64
+order comparison passed 10 1024
+boundary check passed through length 300

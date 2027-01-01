@@ -1,0 +1,13 @@
+depth double_orbits ordered_planes
+0 1 1
+1 4 108
+2 19 1917
+3 150 37192
+4 1084 440262
+5 6278 3584331
+6 21491 16315962
+7 20010 15516659
+8 2007 660292
+9 12 76
+n=4 depth=9 reversal=9 orbit_count=51056 ordered_planes=36556800
+extremal +IIIX +IIIZ +IIXI +IIZI +XIII +ZXII +IXII +XZII

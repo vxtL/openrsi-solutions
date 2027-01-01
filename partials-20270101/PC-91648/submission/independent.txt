@@ -1,0 +1,7 @@
+order comparison passed 2 4
+order comparison passed 3 8
+order comparison passed 4 16
+order comparison passed 5 32
+order comparison passed 6 64
+order comparison passed 10 1024
+boundary check passed through length 300

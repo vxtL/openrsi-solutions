@@ -1,0 +1,48 @@
+unsigned three-wire shells [1, 18, 153, 839, 3015, 2457, 236, 1]
+reversal 3 verified on 8 basis states
+CNOT-only shortest reversal 8
+reversal 4 verified on 16 basis states
+CNOT-only shortest reversal 10
+17 rejection controls passed
+{"certified_depth_upper": 7, "n": 3, "signed_images": 6}
+{"certified_depth_upper": 9, "n": 4, "signed_images": 8}
+0 1 1 0
+1 108 109 0
+2 1917 2026 0
+3 37192 39218 0
+4 440262 479480 0
+depth double_orbits ordered_planes
+0 1 1
+n=1 depth=0 reversal=0 orbit_count=1 ordered_planes=1
+extremal +X +Z
+depth double_orbits ordered_planes
+0 1 1
+1 1 9
+2 1 9
+3 1 1
+n=2 depth=3 reversal=3 orbit_count=4 ordered_planes=20
+extremal +IX +IZ +XI +ZI
+depth double_orbits ordered_planes
+0 1 1
+1 2 18
+2 5 153
+3 17 839
+4 36 3015
+5 36 2457
+6 14 236
+7 1 1
+n=3 depth=7 reversal=7 orbit_count=112 ordered_planes=6720
+extremal +IIX +IIZ +IXI +IZI +XII +ZII
+depth double_orbits ordered_planes
+0 1 1
+1 4 108
+2 19 1917
+3 150 37192
+4 1084 440262
+5 6278 3584331
+6 21491 16315962
+7 20010 15516659
+8 2007 660292
+9 12 76
+n=4 depth=9 reversal=9 orbit_count=51056 ordered_planes=36556800
+extremal +IIIX +IIIZ +IIXI +IIZI +XIII +ZXII +IXII +XZII

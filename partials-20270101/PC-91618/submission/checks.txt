@@ -1,0 +1,4 @@
+sample and 9 negative controls passed
+8 analytic cases passed
+upper order 1 40 pairs 820 tested interval nodes 1219 gap >= 1/10
+upper order 41 56 pairs 384 tested interval nodes 3166 gap >= 1/10

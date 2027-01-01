@@ -1,0 +1,6 @@
+unsigned three-wire shells [1, 18, 153, 839, 3015, 2457, 236, 1]
+reversal 3 verified on 8 basis states
+CNOT-only shortest reversal 8
+reversal 4 verified on 16 basis states
+CNOT-only shortest reversal 10
+17 rejection controls passed

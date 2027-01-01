@@ -1,0 +1,4 @@
+depth double_orbits ordered_planes
+0 1 1
+n=1 depth=0 reversal=0 orbit_count=1 ordered_planes=1
+extremal +X +Z

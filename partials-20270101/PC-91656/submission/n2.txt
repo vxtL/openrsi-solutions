@@ -1,0 +1,7 @@
+depth double_orbits ordered_planes
+0 1 1
+1 1 9
+2 1 9
+3 1 1
+n=2 depth=3 reversal=3 orbit_count=4 ordered_planes=20
+extremal +IX +IZ +XI +ZI

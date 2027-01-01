@@ -1,0 +1,11 @@
+{"checks": 3, "d": 2, "degree": 2, "mode": "tight row overlaps", "n": 3, "scope": "control only", "unit_checks": 6}
+{"checks": 21, "d": 3, "degree": 6, "mode": "tight row overlaps", "n": 7, "scope": "control only", "unit_checks": 21}
+{"checks": 378, "d": 7, "degree": 8, "mode": "unordered pair moments", "n": 48, "scope": "control only", "unit_checks": 336}
+d=7,n=43 truncation rejected: overlap failed at 0,1
+gauge, mutation, schema and scope tests passed
+degree 4 all 81 reductions matched, excluded 42
+degree 8 all 6561 reductions matched, excluded 4332
+quadratic, two biquadratics, degree 64 and schema tests passed
+{"excluded": true, "extension_degree": 1, "reason": "odd multiplicity of an odd-degree factor mod 3"}
+{"excluded": false, "reason": "inconclusive"}
+{"checks": 378, "d": 7, "degree": 8, "mode": "unordered pair moments", "n": 48, "scope": "control only", "unit_checks": 336}
