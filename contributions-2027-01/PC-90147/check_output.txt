@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+OK
+[exit 0]
+
+$ python3 -B -I check.py negative.json
+{"accepted": false, "i": 2, "j": 2, "verdict": "FAILS_COMPRESSION", "x_mask": 0, "z_mask": 1}
+[exit 1]

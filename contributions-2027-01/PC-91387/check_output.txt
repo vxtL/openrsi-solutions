@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+OK
+[exit 0]
+
+$ python3 -B -I check.py mixed_certificate.json
+{"accepted": false, "full_lower": "2958286809071350240788659/1000000000000000000000000", "list_upper": "3252549709978544070310719/1000000000000000000000000", "verdict": "INCONCLUSIVE"}
+[exit 1]

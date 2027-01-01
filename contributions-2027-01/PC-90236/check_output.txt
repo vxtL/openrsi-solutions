@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"pc":90236,"verified":{"generalized":true,"input_family":[0,1,4,5,8,9,12,13,32,33,36,37,40,41,44,45],"level_at_most":3}}
+[exit 0]
+
+$ python3 -B test.py
+90236 12 controls passed
+[exit 0]
+
+$ python3 -B -O test.py
+90236 12 controls passed
+[exit 0]

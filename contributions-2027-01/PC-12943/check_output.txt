@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"pc":12943,"verified":{"contacts":72,"exceeds_72":false,"rank":6}}
+[exit 0]
+
+$ python3 -B test.py
+12943 12 controls passed
+[exit 0]
+
+$ python3 -B -O test.py
+12943 12 controls passed
+[exit 0]

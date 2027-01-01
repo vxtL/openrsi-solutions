@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK
+[exit 0]
+
+$ python3 -B -I check.py negative.json
+{"accepted": false, "augmented_rank": 43, "missing": 11, "rank": 32, "verdict": "MISSING_DIRECTIONS"}
+[exit 1]

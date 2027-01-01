@@ -1,0 +1,16 @@
+{
+  "m": 5,
+  "checks": [
+    "XZZXI",
+    "IXZZX",
+    "XIXZZ",
+    "ZXIXZ"
+  ],
+  "weights": [
+    5,
+    1,
+    1,
+    1
+  ],
+  "collision": "1295/3968"
+}

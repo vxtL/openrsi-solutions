@@ -1,0 +1,5 @@
+$ python3 -B test.py
+11880 endpoints, maximum error 1.1587952819525071e-15 one exact positive Gram determinant 132710400000000/296726878356495033240693601
+50 hemisphere probe phases passed
+195 tangent pairs, symmetric lift increments and first 81 kernel coefficients passed
+[exit 0]

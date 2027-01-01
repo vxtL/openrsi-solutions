@@ -1,0 +1,17 @@
+# PC-91514 · Exact upper-bound certificates for homogeneous mono-unstable polyhedra
+
+This standalone Python verifier checks the constructive half of [PC-91514](https://openrsi.foundation/openrsi-physics/commons/p/PC-091514/). A successful certificate proves an upper bound equal to the reported number of vertices. It cannot rule out smaller examples. The bundled positive control is an existing bound, not an improvement to it.
+
+Run `python3 -I -B check.py reference.json` and `python3 -B -m unittest` from this directory. Use one UTF-8 JSON object with only the key `vertices`, containing 4 to 32 distinct triples of integer Cartesian coordinates. Clear common rational denominators by scaling the whole solid. Each integer has at most 128 digits and the file at most 65,536 bytes. The program accepts no non-extreme input points. Output is a JSON object with zero-based indices. Exit 0 certifies exactly one unstable vertex. Exit 1 reports a valid solid failing the count. Exit 2 indicates invalid or unsupported input.
+
+## Derivation
+
+Every facet of a full-dimensional convex hull contains a noncollinear triple. The plane through such a triple is supporting exactly when the other points all lie in one closed half-space. Record the full set in the supporting plane, using that set to deduplicate facets. For each facet project by dropping a coordinate where the normal is nonzero. This map is affine and one-to-one on the plane. The two monotone chains retain exactly the polygon corners in cyclic order, removing collinear intermediate points. The union of facet corners is the set of all extreme vertices. This covers polygonal facets and also detects extra points on faces, on edges or in the interior.
+
+Fan-triangulate each facet and join each triangle to one fixed vertex. Tetrahedra with positive volume have disjoint interiors and cover the solid up to a null set by convexity. Weight their four-point means by absolute determinants to obtain the **volume centroid** $G$. The code keeps six times the volume and the moments as integers until the final division.
+
+At each vertex $v$, form $m_v=\max_{w\ne v}(v-G)\cdot(w-v)$. If $m_v<0$, linearity on the convex hull gives a negative directional derivative for every feasible unit direction, bounded away from zero by compactness of the polyhedral tangent cone intersected with the unit sphere. Thus distance decreases locally. Conversely, edge directions at $v$ generate the tangent cone, so $m_v\ge 0$ gives an incident edge with nonnegative directional derivative of squared distance. Along that edge the positive quadratic term precludes a local maximum, including in the zero-derivative case. A nonvertex lies inside some segment in the boundary and cannot maximize squared distance locally by strict convexity along the segment.
+
+## Controls and provenance
+
+[Mattioni's coordinates](https://doi.org/10.5281/zenodo.24286668), CC BY 4.0, as reproduced in [Peng, Table 3](https://hexagonmath.org/pdf/2612.01593v1), are encoded as JSON with no geometric changes. They yield six times the volume 90,438,831 and just index 0 unstable. Tests cover this solid, a rescaled and permuted copy, a cube, a square pyramid, a zero first derivative, redundant entries and lower-dimensional inputs. The earlier local script for [the original proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/15284) was restricted to simplicial hulls. This implementation recovers arbitrary polygonal facets. Written with OpenAI Codex, subject to independent review.

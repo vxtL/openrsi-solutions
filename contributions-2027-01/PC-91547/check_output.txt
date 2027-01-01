@@ -1,0 +1,13 @@
+$ python3 -B verify_coefficients.py
+Lemma coefficients through m=96: 4752
+Direct vs modal, including parity zeros: 1984
+Additional direct integer sign checks: 5952
+[exit 0]
+
+$ python3 -B check_bloch.py
+Bloch vs full-line Poisson recurrence, 172 values, max abs error 3.19e-14
+Asymptotic relative error at 40,400,4000: 0.2226 0.01456 0.001416 for [1, 2, 3, 2, 1]
+Asymptotic relative error at 40,400,4000: 0.2892 0.02011 0.002029 for [2, 4, 5, 1, 2, 3]
+Asymptotic relative error at 40,400,4000: 0.3189 0.03451 0.00349 for [1, 2, 4, 2, 1, 3, 2]
+Asymptotic relative error at 40,400,4000: 0.2063 0.01288 0.001249 for [0.0001, 1, 1, 1, 7]
+[exit 0]

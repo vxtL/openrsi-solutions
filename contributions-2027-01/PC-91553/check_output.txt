@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"A_lower": "100598272918190250220370262029/237684487542793012780631851008", "B_upper": "65635982529540133078140076263/158456325028528675187087900672", "result": "strictly favors balanced"}
+[exit 0]
+
+$ python3 -B test.py
+passed 17 checks
+[exit 0]
+
+$ python3 -B -O test.py
+passed 17 checks
+[exit 0]

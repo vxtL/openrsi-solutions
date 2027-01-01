@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"exceeds_proposed_bound_certified": false, "ratio_squared": "200936557246308358238927035404991407081039855365203/54754380996674083170184619404227731115359903576802"}
+[exit 0]
+
+$ python3 -B test.py
+PC-91230: 21 checks passed
+[exit 0]
+
+$ python3 -B -O test.py
+PC-91230: 21 checks passed
+[exit 0]

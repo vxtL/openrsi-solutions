@@ -1,0 +1,5 @@
+$ python3 -B check_static.py
+91548 static orientation, U=0.3 1.0002512 1.0000227 1.0000022
+91548 static orientation, U=1 1.0027069 1.0002432 1.000024
+91548 static orientation, U=3 1.0200291 1.001733 1.0001707
+[exit 0]

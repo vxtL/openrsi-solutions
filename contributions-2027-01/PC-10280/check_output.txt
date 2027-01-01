@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"pc":10280,"verified":{"local":2,"pure":"3","visibility_upper":"2/3"}}
+[exit 0]
+
+$ python3 -B test.py
+10280 12 controls passed
+[exit 0]
+
+$ python3 -B -O test.py
+10280 12 controls passed
+[exit 0]

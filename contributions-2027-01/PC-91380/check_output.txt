@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"answers_existence": false, "full": 105, "mixing_rank": 8, "off_diagonal": 98}
+[exit 0]
+
+$ python3 -B test.py
+PC-91380: 36 checks passed
+[exit 0]
+
+$ python3 -B -O test.py
+PC-91380: 36 checks passed
+[exit 0]

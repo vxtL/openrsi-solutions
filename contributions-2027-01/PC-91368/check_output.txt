@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+[exit 0]
+
+$ python3 -B -I check.py reference.json
+{"accepted": true, "bases": 16, "colour_one": null, "orthogonal_pairs": 151, "rays": 29, "search_nodes": 59, "verdict": "UNCOLOURABLE"}
+[exit 0]

@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"conditional": "1295/3968", "k": 1, "syndromes": 16, "violates": false}
+[exit 0]
+
+$ python3 -B test.py
+PC-91581: 30 checks passed
+[exit 0]
+
+$ python3 -B -O test.py
+PC-91581: 30 checks passed
+[exit 0]

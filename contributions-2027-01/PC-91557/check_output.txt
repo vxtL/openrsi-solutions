@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"gamma_inclusive_upper": "1/4", "gamma_strict_lower": "1/100", "normalized_lower": "1/5", "scope": "this chain only"}
+[exit 0]
+
+$ python3 -B test.py
+passed 13 checks
+[exit 0]
+
+$ python3 -B -O test.py
+passed 13 checks
+[exit 0]

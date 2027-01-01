@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"pc":7724,"verified":{"distillable":true,"expectation":"-115/6490197","integer_form":-460}}
+[exit 0]
+
+$ python3 -B test.py
+7724 13 controls passed
+[exit 0]
+
+$ python3 -B -O test.py
+7724 13 controls passed
+[exit 0]

@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"circuit_probabilities": ["0", "0", "0", "0", "4/625", "0", "44/15625", "0", "2456/1171875", "0", "9064/5859375", "0", "875488/732421875"], "theta_upper": "722128387/732421875"}
+[exit 0]
+
+$ python3 -B test.py
+PC-91516: 20 checks passed
+[exit 0]
+
+$ python3 -B -O test.py
+PC-91516: 20 checks passed
+[exit 0]

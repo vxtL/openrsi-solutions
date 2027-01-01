@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"distinct_at_least": 7, "refutes_seven": false}
+[exit 0]
+
+$ python3 -B test.py
+PC-91484: 27 checks passed
+[exit 0]
+
+$ python3 -B -O test.py
+PC-91484: 27 checks passed
+[exit 0]

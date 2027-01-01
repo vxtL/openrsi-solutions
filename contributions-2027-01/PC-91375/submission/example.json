@@ -1,0 +1,17 @@
+{
+ "observed": [
+  "IIII",
+  "XIII",
+  "ZZZI"
+ ],
+ "witness": {
+  "YIII": 1,
+  "YIIZ": 1,
+  "YIZI": 1,
+  "YIZZ": 1,
+  "YZII": 1,
+  "YZIZ": 1,
+  "YZZI": 1,
+  "YZZZ": 1
+ }
+}

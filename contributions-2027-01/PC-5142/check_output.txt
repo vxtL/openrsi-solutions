@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"pc":5142,"verified":{"bases_including_coordinates":3}}
+[exit 0]
+
+$ python3 -B test.py
+5142 12 controls passed
+[exit 0]
+
+$ python3 -B -O test.py
+5142 12 controls passed
+[exit 0]

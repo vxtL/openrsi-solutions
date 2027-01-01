@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 3 tests in 0.025s
+
+OK
+[exit 0]
+
+$ python3 -B -I check.py w.json
+{"accepted": false, "purity": "13/25", "score_lower": "2492302492096716673704670888533723/2596148429267413814265248164610048", "verdict": "INCONCLUSIVE"}
+[exit 1]

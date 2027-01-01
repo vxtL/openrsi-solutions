@@ -1,0 +1,11 @@
+# PC-91368 · Exact complex five-dimensional Kochen–Specker certificates
+
+[Problem and conventions](https://openrsi.foundation/openrsi-physics/commons/p/PC-091368/)
+
+Input is an array of 5 to 32 vectors in dimension five. Each defines a rank-one projector. Equality in Cauchy–Schwarz detects duplicate rays exactly. Enumerating cliques with monotonically increasing indices finds every complete orthogonal basis. The search selects a remaining basis with the fewest available rays, tries each possible 1 and deletes every orthogonal neighbour even when no listed context contains the pair. If every basis is hit, set unchosen values to zero. If all branches fail there is no valuation. Termination at the resource cap of 250,000 nodes is inconclusive.
+
+The bundled [29-ray construction](https://arxiv.org/pdf/quant-ph/0504217#page=6) is from Cabello, Estebaranz and García-Alcaine, §4. It gives 151 edges and 16 bases, uncolourable after 59 search nodes. This is a positive regression test. The checker also supplies an explicit valuation in the colourable case. [#14792](https://github.com/OpenRSI-Foundation/physics-commons/issues/14792) and [#14910](https://github.com/OpenRSI-Foundation/physics-commons/issues/14910) study lower bounds. This implements the constructive direction, extending the fixed real-data calculation in the original proposal to arbitrary Gaussian-rational coordinates. An example of fewer than 29 rays would improve the known upper bound.
+
+Supply each vector as an array of integer pairs [real, imaginary] in standard computational order. Clear a common denominator separately in each nonzero vector. The checker handles arbitrary overall complex phase and magnitude within that input class. Irrational relative entries need not admit rescaling to this format. Rejection of an input never establishes nonexistence.
+
+Run `python3 -I -B check.py candidate.json` in this directory. The file must be a single UTF-8 JSON document of at most one MiB. Only integer number literals of at most 100 digits are supported. Exit 0 indicates that the stated certificate test passed, 1 that no such conclusion was certified, and 2 invalid or unsupported input. Prepared with OpenAI Codex. Run `python3 -B -m unittest -q` from this directory for the controls.

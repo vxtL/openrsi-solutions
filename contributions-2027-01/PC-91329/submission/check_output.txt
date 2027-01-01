@@ -1,0 +1,23 @@
+test_all_axes_independently_shifted (test_verify.CertificateTests) ... ok
+test_antipodal_alias (test_verify.CertificateTests) ... ok
+test_bad_radius_or_scalar (test_verify.CertificateTests) ... ok
+test_cli_and_optimized_mode (test_verify.CertificateTests) ... ok
+test_complex_matrix_element (test_verify.CertificateTests) ... ok
+test_contraction_is_separate (test_verify.CertificateTests) ... ok
+test_corrupt_bytes (test_verify.CertificateTests) ... ok
+test_degree_comparison (test_verify.CertificateTests) ... ok
+test_duplicate_branch (test_verify.CertificateTests) ... ok
+test_failed_center (test_verify.CertificateTests) ... ok
+test_full_certificate (test_verify.CertificateTests) ... ok
+test_overwide_axes (test_verify.CertificateTests) ... ok
+test_overwide_phase (test_verify.CertificateTests) ... ok
+test_row_and_site_permutations (test_verify.CertificateTests) ... ok
+test_singular (test_verify.CertificateTests) ... ok
+test_upper_modulus (test_verify.CertificateTests) ... ok
+test_wrong_shape_and_extra_fields (test_verify.CertificateTests) ... ok
+test_zero_axis_in_box (test_verify.CertificateTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.648s
+
+OK

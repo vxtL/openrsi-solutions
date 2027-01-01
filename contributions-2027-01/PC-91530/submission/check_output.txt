@@ -1,0 +1,21 @@
+test_cli_rejects_all_fixtures (test_verify.Check) ... ok
+test_displaced_center (test_verify.Check) ... ok
+test_fixed_parameter_saddle (test_verify.Check) ... ok
+test_invalid_schema (test_verify.Check) ... ok
+test_jury_is_strict (test_verify.Check) ... ok
+test_malformed_centers (test_verify.Check) ... ok
+test_near115 (test_verify.Check) ... ok
+test_near18 (test_verify.Check) ... ok
+test_noncontained_box (test_verify.Check) ... ok
+test_regenerate_inputs (test_verify.Check) ... ok
+test_repetition (test_verify.Check) ... ok
+test_signed_rounding (test_verify.Check) ... ok
+test_singular_linearization (test_verify.Check) ... ok
+test_sparse_inverse_against_dense (test_verify.Check) ... ok
+test_trace_invariant_under_rotation (test_verify.Check) ... ok
+test_unknown_fields_refused (test_verify.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.730s
+
+OK

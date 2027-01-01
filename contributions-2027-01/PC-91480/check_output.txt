@@ -1,0 +1,5 @@
+$ python3 -B verify.py
+tail upper bound: [0.00337689805329180613 +/- 1.38e-21]
+prefix checks: 12567
+grid minimum prior to analytic truncation allowance: [0.00687723283537740948 +/- 6.93e-22]
+[exit 0]

@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"pc":10277,"verified":{"CHSH_possible":true,"local":2,"value":"14/5"}}
+[exit 0]
+
+$ python3 -B test.py
+10277 12 controls passed
+[exit 0]
+
+$ python3 -B -O test.py
+10277 12 controls passed
+[exit 0]

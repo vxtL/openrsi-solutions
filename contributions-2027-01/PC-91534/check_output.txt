@@ -1,0 +1,5 @@
+$ python3 -B test.py
+Logical Pauli weight verified for explicit one-register decoders.
+Counting and moment exponents checked for k=2,...,16.
+Bloch covariance and entangled input second moment verified.
+[exit 0]

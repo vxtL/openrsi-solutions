@@ -1,0 +1,11 @@
+$ python3 -B check.py example.json
+{"components": ["798/401", "80/401"], "local": 2, "ratio_squared": "1", "strict_violation": false}
+[exit 0]
+
+$ python3 -B test.py
+PC-91359: 24 checks passed
+[exit 0]
+
+$ python3 -B -O test.py
+PC-91359: 24 checks passed
+[exit 0]

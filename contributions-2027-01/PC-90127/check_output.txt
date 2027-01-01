@@ -1,0 +1,10 @@
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+OK
+[exit 0]
+
+$ python3 -B -I check.py parallel.json
+{"accepted": false, "base": [-13, 0, 30], "cover": [-221, 0, 2538, 0, -7020, 0, 5400], "first_zero_cover_vs_base": "EARLIER", "trivial": false}
+[exit 1]
